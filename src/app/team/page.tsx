@@ -22,11 +22,11 @@ export default function TeamPage() {
                             className="group flex flex-col items-center border-2 border-[var(--color-brand-border)] rounded-lg p-6 bg-white hover:shadow-lg transition-all hover:-translate-y-1 relative"
                         >
                             <div className="absolute top-3 right-3 text-[var(--color-brand-red)] text-xl font-bold opacity-60 group-hover:opacity-100 transition-opacity">★</div>
-                            <div className="w-28 h-28 rounded-full overflow-hidden border-2 border-[var(--color-brand-border)] mb-4">
+                            <div className={`w-28 h-28 rounded-full overflow-hidden border-2 border-[var(--color-brand-border)] mb-4${member.whiteBackground ? " bg-white" : ""}`}>
                                 <img
                                     src={member.image}
                                     alt={member.name}
-                                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                    className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-300${member.whiteBackground ? " object-top mix-blend-multiply" : ""}`}
                                     loading="lazy"
                                 />
                             </div>

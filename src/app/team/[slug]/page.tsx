@@ -53,11 +53,11 @@ export default async function TeamMemberProfilePage({ params }: { params: Promis
 
                 {/* Left: Avatar Column */}
                 <div className="w-full md:w-1/3 flex flex-col items-center text-center">
-                    <div className="relative w-48 h-48 sm:w-56 sm:h-56 rounded-full overflow-hidden border-4 border-[var(--color-brand-border)] shadow-md mb-6">
+                    <div className={`relative w-48 h-48 sm:w-56 sm:h-56 rounded-full overflow-hidden border-4 border-[var(--color-brand-border)] shadow-md mb-6${member.whiteBackground ? " bg-white" : ""}`}>
                         <img
                             src={member.image}
                             alt={member.name}
-                            className="w-full h-full object-cover"
+                            className={`w-full h-full object-cover${member.whiteBackground ? " object-top mix-blend-multiply" : ""}`}
                             loading="eager"
                         />
                     </div>

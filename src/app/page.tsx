@@ -38,7 +38,7 @@ function LoadingDots() {
 // ─── Main Page ────────────────────────────────────────────────────────────────
 export default function Home() {
   // Splash
-  const [showSplash, setShowSplash] = useState(false);
+  const [showSplash, setShowSplash] = useState(true);
   const mounted = useRef(false);
 
   // Data
@@ -47,13 +47,16 @@ export default function Home() {
   const [folklores, setFolklores] = useState<HomeFolklore[] | null>(null);
   const [webzines, setWebzines] = useState<HomeWebzine[] | null>(null);
 
+  // Splash timer — runs independently so Strict Mode's mount/unmount/mount
+  // cycle in dev always ends with a live timer.
+  useEffect(() => {
+    const timer = setTimeout(() => setShowSplash(false), 2500);
+    return () => clearTimeout(timer);
+  }, []);
+
   useEffect(() => {
     if (mounted.current) return;
     mounted.current = true;
-
-    // Splash timer
-    setShowSplash(true);
-    const timer = setTimeout(() => setShowSplash(false), 2500);
 
     // Fetch all sections in parallel — each fails gracefully
     Promise.allSettled([
@@ -111,8 +114,6 @@ export default function Home() {
         };
       }));
     });
-
-    return () => clearTimeout(timer);
   }, []);
 
   if (showSplash) {
@@ -135,18 +136,21 @@ export default function Home() {
       {/* Quote */}
       <section className="border-4 border-[var(--color-brand-border)] p-4 sm:p-8 md:p-12 rounded-lg bg-white flex flex-col">
         <div className="flex flex-col gap-2 sm:gap-4 max-w-3xl mx-auto w-full">
-          <span className="text-[var(--color-brand-red)] text-4xl sm:text-6xl font-serif leading-none h-2 sm:h-4 text-left">&ldquo;</span>
+          {/* Both marks share the same box: 0.5em tall with the glyph ink sitting
+              ~0.1em from either edge, so the visible gap above and below the
+              text is identical. */}
+          <span aria-hidden="true" className="block h-[0.5em] overflow-visible text-[var(--color-brand-red)] text-4xl sm:text-6xl font-serif leading-none text-left">&ldquo;</span>
           <h2 className="text-[15px] sm:text-base md:text-2xl lg:text-3xl font-bold text-black italic leading-normal sm:leading-relaxed text-justify px-1 sm:px-2 md:px-4">
             We never read with our eyes alone. We read through the social, cultural, and historical lenses we carry.
           </h2>
-          <span className="text-[var(--color-brand-red)] text-4xl sm:text-6xl font-serif leading-none h-2 sm:h-4 text-right mt-2 sm:mt-0">&rdquo;</span>
+          <span aria-hidden="true" className="block h-[0.5em] overflow-visible text-[var(--color-brand-red)] text-4xl sm:text-6xl font-serif leading-none text-right">&rdquo;</span>
         </div>
       </section>
 
       {/* ── Articles ─────────────────────────────────────────────────────── */}
       <section className="border-4 border-[var(--color-brand-border)] p-3 sm:p-6 rounded-lg bg-white flex flex-col gap-4">
         <div className="flex items-center justify-between border-b-2 border-[var(--color-brand-border)] pb-3">
-          <h2 className="text-2xl font-bold text-black underline decoration-[var(--color-brand-green)] underline-offset-8">Articles</h2>
+          <h2 className="text-2xl font-bold uppercase text-black underline decoration-[var(--color-brand-green)] underline-offset-8">Articles</h2>
           <Link href="/articles" className="text-[var(--color-brand-red)] font-bold text-sm flex items-center gap-1">View All <span>→</span></Link>
         </div>
         <div className="grid grid-cols-1 gap-4">
@@ -170,7 +174,7 @@ export default function Home() {
                 )}
                 <div className="flex flex-col gap-2 justify-center text-left min-w-0 flex-1 overflow-hidden">
                   <span className="text-[var(--color-brand-red)] font-bold text-xs uppercase">{item.category}</span>
-                  <h3 className="text-xl font-bold text-black group-hover:text-[var(--color-brand-red)] transition-colors leading-tight break-words [overflow-wrap:anywhere]">{item.title}</h3>
+                  <h3 className="text-xl font-bold uppercase text-black group-hover:text-[var(--color-brand-red)] transition-colors leading-tight break-words [overflow-wrap:anywhere]">{item.title}</h3>
                   <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-black text-xs">
                     <span className="font-bold truncate max-w-[200px]">{item.author}</span>
                     <span className="text-[var(--color-brand-red)] font-bold group-hover:underline">Read Article →</span>
@@ -185,7 +189,7 @@ export default function Home() {
       {/* ── Webzine ───────────────────────────────────────────────────────── */}
       <section className="border-4 border-[var(--color-brand-border)] rounded-lg p-4 sm:p-6 bg-white flex flex-col gap-4 sm:gap-6">
         <div className="flex items-center justify-between border-b-2 border-[var(--color-brand-border)] pb-3">
-          <h2 className="text-2xl font-bold text-black underline decoration-[var(--color-brand-red)] underline-offset-8">Webzine</h2>
+          <h2 className="text-2xl font-bold uppercase text-black underline decoration-[var(--color-brand-red)] underline-offset-8">Webzine</h2>
           <Link href="/webzine" className="text-[var(--color-brand-red)] font-bold text-sm flex items-center gap-1">View All <span>→</span></Link>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -204,7 +208,7 @@ export default function Home() {
                   </div>
                 )}
                 <span className="text-[var(--color-brand-red)] font-bold text-[10px] uppercase tracking-widest">{item.category}</span>
-                <h3 className="text-lg font-bold text-black group-hover:text-[var(--color-brand-red)] transition-colors line-clamp-1 break-words [overflow-wrap:anywhere]">{item.title}</h3>
+                <h3 className="text-lg font-bold uppercase text-black group-hover:text-[var(--color-brand-red)] transition-colors line-clamp-1 break-words [overflow-wrap:anywhere]">{item.title}</h3>
                 <p className="text-xs text-neutral-500 font-medium">{item.date}</p>
                 <span className="border-2 border-[var(--color-brand-red)] text-black py-1 px-4 rounded text-sm font-bold group-hover:bg-[var(--color-brand-red)] group-hover:text-white transition-colors uppercase">READ NOW</span>
               </Link>
@@ -216,7 +220,7 @@ export default function Home() {
       {/* ── Fiction ───────────────────────────────────────────────────────── */}
       <section className="border-4 border-[var(--color-brand-border)] p-3 sm:p-4 rounded-lg bg-white flex flex-col gap-3 sm:gap-4">
         <div className="flex items-center justify-between border-b-2 border-[var(--color-brand-border)] pb-3">
-          <h2 className="text-2xl font-bold text-black underline decoration-[var(--color-brand-green)] underline-offset-8">Fiction</h2>
+          <h2 className="text-2xl font-bold uppercase text-black underline decoration-[var(--color-brand-green)] underline-offset-8">Fiction</h2>
           <Link href="/fiction" className="text-[var(--color-brand-red)] font-bold text-sm flex items-center gap-1">View All <span>→</span></Link>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -231,7 +235,7 @@ export default function Home() {
                   <span className="text-2xl text-[var(--color-brand-red)]">✦</span>
                 </div>
                 <div className="flex flex-col gap-1 text-left min-w-0 flex-1 overflow-hidden">
-                  <h3 className="text-lg font-bold text-black group-hover:text-[var(--color-brand-red)] transition-colors leading-tight line-clamp-2 break-words [overflow-wrap:anywhere]">{item.title}</h3>
+                  <h3 className="text-lg font-bold uppercase text-black group-hover:text-[var(--color-brand-red)] transition-colors leading-tight line-clamp-2 break-words [overflow-wrap:anywhere]">{item.title}</h3>
                   <span className="text-xs text-black font-bold truncate">{item.type} · By {item.author}</span>
                   <span className="text-[var(--color-brand-red)] font-bold text-xs mt-1 flex gap-1 items-center">Read <span className="text-sm">→</span></span>
                 </div>
@@ -244,7 +248,7 @@ export default function Home() {
       {/* ── Folklore ──────────────────────────────────────────────────────── */}
       <section className="border-4 border-[var(--color-brand-border)] p-3 sm:p-4 rounded-lg bg-white flex flex-col gap-3 sm:gap-4">
         <div className="flex items-center justify-between border-b-2 border-[var(--color-brand-border)] pb-3">
-          <h2 className="text-2xl font-bold text-black underline decoration-[var(--color-brand-red)] underline-offset-8">Folklore</h2>
+          <h2 className="text-2xl font-bold uppercase text-black underline decoration-[var(--color-brand-red)] underline-offset-8">Folklore</h2>
           <Link href="/folklore" className="text-[var(--color-brand-red)] font-bold text-sm flex items-center gap-1">View All <span>→</span></Link>
         </div>
         <div className="flex flex-col gap-4">
@@ -263,7 +267,7 @@ export default function Home() {
                   </div>
                 )}
                 <div className="flex flex-col gap-2 justify-center text-left w-full min-w-0 flex-1 overflow-hidden">
-                  <h3 className="text-xl font-bold text-black group-hover:text-[var(--color-brand-red)] transition-colors break-words [overflow-wrap:anywhere]">{item.title}</h3>
+                  <h3 className="text-xl font-bold uppercase text-black group-hover:text-[var(--color-brand-red)] transition-colors break-words [overflow-wrap:anywhere]">{item.title}</h3>
                   <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-black text-xs">
                     <span className="font-bold truncate max-w-[200px]">{item.author}</span>
                     <span>|</span>
@@ -278,7 +282,7 @@ export default function Home() {
 
       {/* ── Newsletter ────────────────────────────────────────────────────── */}
       <section className="border-4 border-[var(--color-brand-border)] rounded-lg p-5 sm:p-8 bg-white flex flex-col items-center gap-4 sm:gap-6 justify-center">
-        <h2 className="text-3xl font-bold text-black underline decoration-[var(--color-brand-green)] underline-offset-8">Join Our Newsletter</h2>
+        <h2 className="text-3xl font-bold uppercase text-black underline decoration-[var(--color-brand-green)] underline-offset-8">Join Our Newsletter</h2>
         <form className="w-full max-w-lg flex flex-col gap-4" onSubmit={(e) => e.preventDefault()}>
           <div className="flex flex-col gap-1">
             <label className="text-black font-bold uppercase text-xs">Email Address</label>
