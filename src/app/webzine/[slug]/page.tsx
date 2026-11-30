@@ -51,19 +51,19 @@ export default async function WebzineDetail({ params }: { params: Promise<{ slug
         curatedTellings.length > 0;
 
     return (
-        <main className="flex-1 flex flex-col w-full bg-[var(--color-background)]">
+        <main className="flex-1 flex flex-col w-full bg-(--color-background)">
             {/* Back Nav */}
             <div className="fixed top-24 left-8 z-40 hidden lg:block blend-difference">
                 <Link
                     href="/webzine"
-                    className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[var(--color-brand-gray)] hover:text-[var(--color-brand-red)] transition-colors"
+                    className="text-[10px] font-semibold uppercase tracking-[0.25em] text-(--color-brand-gray) hover:text-(--color-brand-red) transition-colors"
                 >
                     ← Back to Webzine
                 </Link>
             </div>
 
             {/* Cinematic Hero */}
-            <section className="relative w-full h-screen min-h-[700px] flex flex-col justify-center items-center overflow-hidden border-b-[0.5px] border-[var(--color-brand-border)] bg-neutral-50/20">
+            <section className="relative w-full h-screen min-h-175 flex flex-col justify-center items-center overflow-hidden border-b-[0.5px] border-(--color-brand-border) bg-neutral-50/20">
                 {project.coverImage && (
                     <div className="absolute inset-0 z-0 bg-neutral-100 mix-blend-multiply opacity-50">
                         <img
@@ -74,32 +74,32 @@ export default async function WebzineDetail({ params }: { params: Promise<{ slug
                     </div>
                 )}
                 <div className="relative z-10 flex flex-col items-center justify-center p-4 sm:p-8 max-w-4xl text-center max-w-full overflow-hidden">
-                    <span className="text-[10px] uppercase font-bold tracking-[0.3em] text-[var(--color-brand-red)] mb-6 sm:mb-8 block">
+                    <span className="text-[10px] uppercase font-bold tracking-[0.3em] text-(--color-brand-red) mb-6 sm:mb-8 block">
                         A {project.type}
                     </span>
-                    <h1 className="font-serif text-[clamp(2rem,6vw,6rem)] leading-[0.95] tracking-tight mb-6 sm:mb-8 break-words [overflow-wrap:anywhere] text-[var(--color-brand-black)]">
+                    <h1 className="font-serif text-[clamp(2rem,6vw,6rem)] leading-[0.95] tracking-tight mb-6 sm:mb-8 wrap-anywhere text-(--color-brand-black)">
                         {project.title}
                     </h1>
-                    <p className="text-[15px] sm:text-[18px] md:text-[20px] text-[var(--color-brand-gray)] max-w-2xl font-medium leading-[1.8] italic font-serif break-words [overflow-wrap:anywhere]">
+                    <p className="text-[15px] sm:text-[18px] md:text-[20px] text-(--color-brand-gray) max-w-2xl font-medium leading-[1.8] italic font-serif wrap-anywhere">
                         {project.excerpt}
                     </p>
-                    <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mt-8 sm:mt-12 text-[10px] font-semibold uppercase tracking-[0.25em] text-[var(--color-brand-black)]">
+                    <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mt-8 sm:mt-12 text-[10px] font-semibold uppercase tracking-[0.25em] text-(--color-brand-black)">
                         {project.date && (
                             <>
                                 <span>{project.date}</span>
-                                <span className="text-[var(--color-brand-gray)]">/</span>
+                                <span className="text-(--color-brand-gray)">/</span>
                             </>
                         )}
-                        <span className="text-[var(--color-brand-red)]">{project.contributors}</span>
+                        <span className="text-(--color-brand-red)">{project.contributors}</span>
                     </div>
                 </div>
             </section>
 
             {/* If Curated Works Exist: Curated Anthology Grid */}
             {hasCuratedWorks && (
-                <section className="w-full px-4 sm:px-8 lg:px-24 py-16 max-w-[1400px] mx-auto bg-white flex flex-col gap-10 border-b-2 border-[var(--color-brand-border)]">
+                <section className="w-full px-4 sm:px-8 lg:px-24 py-16 max-w-350 mx-auto bg-white flex flex-col gap-10 border-b-2 border-(--color-brand-border)">
                     <div className="border-b-2 border-neutral-200 pb-4">
-                        <span className="text-xs font-bold uppercase tracking-widest text-[var(--color-brand-red)] block mb-1">
+                        <span className="text-xs font-bold uppercase tracking-widest text-(--color-brand-red) block mb-1">
                             Anthology Curation
                         </span>
                         <h2 className="text-2xl sm:text-4xl font-bold text-black uppercase">
@@ -110,7 +110,7 @@ export default async function WebzineDetail({ params }: { params: Promise<{ slug
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {/* Curated Articles */}
                         {curatedArticles.map((art, idx) => (
-                            <div key={`art-${idx}`} className="p-5 border-2 border-[var(--color-brand-border)] rounded-lg flex flex-col justify-between hover:shadow-md transition-shadow">
+                            <div key={`art-${idx}`} className="p-5 border-2 border-(--color-brand-border) rounded-lg flex flex-col justify-between hover:shadow-md transition-shadow">
                                 <div>
                                     <span className="bg-sky-50 text-sky-800 border border-sky-200 text-[10px] uppercase font-bold px-2 py-0.5 rounded">
                                         Article
@@ -120,7 +120,7 @@ export default async function WebzineDetail({ params }: { params: Promise<{ slug
                                 </div>
                                 <Link
                                     href={`/articles/${art.slug || art.id}`}
-                                    className="mt-4 font-bold text-xs text-[var(--color-brand-red)] hover:underline flex items-center gap-1"
+                                    className="mt-4 font-bold text-xs text-(--color-brand-red) hover:underline flex items-center gap-1"
                                 >
                                     Read Article <span>→</span>
                                 </Link>
@@ -129,7 +129,7 @@ export default async function WebzineDetail({ params }: { params: Promise<{ slug
 
                         {/* Curated Fiction */}
                         {curatedFictions.map((fic, idx) => (
-                            <div key={`fic-${idx}`} className="p-5 border-2 border-[var(--color-brand-border)] rounded-lg flex flex-col justify-between hover:shadow-md transition-shadow">
+                            <div key={`fic-${idx}`} className="p-5 border-2 border-(--color-brand-border) rounded-lg flex flex-col justify-between hover:shadow-md transition-shadow">
                                 <div>
                                     <span className="bg-purple-50 text-purple-800 border border-purple-200 text-[10px] uppercase font-bold px-2 py-0.5 rounded">
                                         Fiction: {fic.genre || "Story"}
@@ -139,7 +139,7 @@ export default async function WebzineDetail({ params }: { params: Promise<{ slug
                                 </div>
                                 <Link
                                     href={`/fiction/${fic.slug || fic.id}`}
-                                    className="mt-4 font-bold text-xs text-[var(--color-brand-red)] hover:underline flex items-center gap-1"
+                                    className="mt-4 font-bold text-xs text-(--color-brand-red) hover:underline flex items-center gap-1"
                                 >
                                     Read Fiction <span>→</span>
                                 </Link>
@@ -148,7 +148,7 @@ export default async function WebzineDetail({ params }: { params: Promise<{ slug
 
                         {/* Curated Folklore */}
                         {curatedFolklores.map((fol, idx) => (
-                            <div key={`fol-${idx}`} className="p-5 border-2 border-[var(--color-brand-border)] rounded-lg flex flex-col justify-between hover:shadow-md transition-shadow">
+                            <div key={`fol-${idx}`} className="p-5 border-2 border-(--color-brand-border) rounded-lg flex flex-col justify-between hover:shadow-md transition-shadow">
                                 <div>
                                     <span className="bg-amber-50 text-amber-800 border border-amber-200 text-[10px] uppercase font-bold px-2 py-0.5 rounded">
                                         Folklore: {fol.category || "Oral History"}
@@ -158,7 +158,7 @@ export default async function WebzineDetail({ params }: { params: Promise<{ slug
                                 </div>
                                 <Link
                                     href={`/folklore/${fol.slug || fol.id}`}
-                                    className="mt-4 font-bold text-xs text-[var(--color-brand-red)] hover:underline flex items-center gap-1"
+                                    className="mt-4 font-bold text-xs text-(--color-brand-red) hover:underline flex items-center gap-1"
                                 >
                                     Explore Folklore <span>→</span>
                                 </Link>
@@ -167,7 +167,7 @@ export default async function WebzineDetail({ params }: { params: Promise<{ slug
 
                         {/* Curated Tellings */}
                         {curatedTellings.map((tel, idx) => (
-                            <div key={`tel-${idx}`} className="p-5 border-2 border-[var(--color-brand-border)] rounded-lg flex flex-col justify-between hover:shadow-md transition-shadow">
+                            <div key={`tel-${idx}`} className="p-5 border-2 border-(--color-brand-border) rounded-lg flex flex-col justify-between hover:shadow-md transition-shadow">
                                 <div>
                                     <span className="bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] uppercase font-bold px-2 py-0.5 rounded">
                                         Audio: {tel.category || "Series"}
@@ -176,7 +176,7 @@ export default async function WebzineDetail({ params }: { params: Promise<{ slug
                                 </div>
                                 <Link
                                     href="/tellings"
-                                    className="mt-4 font-bold text-xs text-[var(--color-brand-red)] hover:underline flex items-center gap-1"
+                                    className="mt-4 font-bold text-xs text-(--color-brand-red) hover:underline flex items-center gap-1"
                                 >
                                     Listen to Audio <span>→</span>
                                 </Link>
@@ -187,8 +187,8 @@ export default async function WebzineDetail({ params }: { params: Promise<{ slug
             )}
 
             {project.description && (
-                <section className="w-full px-4 sm:px-8 lg:px-24 py-16 max-w-[1400px] mx-auto bg-white">
-                    <p className="text-[15px] sm:text-[17px] text-[var(--color-brand-black)] leading-[1.9] whitespace-pre-line max-w-3xl mx-auto break-words [overflow-wrap:anywhere]">
+                <section className="w-full px-4 sm:px-8 lg:px-24 py-16 max-w-350 mx-auto bg-white">
+                    <p className="text-[15px] sm:text-[17px] text-(--color-brand-black) leading-[1.9] whitespace-pre-line max-w-3xl mx-auto wrap-anywhere">
                         {project.description}
                     </p>
                 </section>

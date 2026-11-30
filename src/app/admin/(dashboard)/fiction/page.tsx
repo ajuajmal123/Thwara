@@ -147,6 +147,7 @@ export default function AdminFictionPage() {
           cover_image: coverImage.trim() || null,
           additional_images: additionalImages,
           notes: notesOrReference.trim() || null,
+          spotify_url: spotifyUrl.trim() || null,
           content,
         });
         setMessage(editingItem?.id ? "Fiction piece updated successfully!" : "Fiction piece published successfully!");
@@ -199,7 +200,7 @@ export default function AdminFictionPage() {
 
         <button
           onClick={handleOpenCreate}
-          className="px-4 py-2.5 bg-[var(--color-brand-red)] text-white text-xs font-bold uppercase tracking-wider rounded-lg hover:bg-[#520e0e] transition-all shadow-sm cursor-pointer self-start sm:self-auto"
+          className="px-4 py-2.5 bg-(--color-brand-red) text-white text-xs font-bold uppercase tracking-wider rounded-lg hover:bg-[#520e0e] transition-all shadow-sm cursor-pointer self-start sm:self-auto"
         >
           + Add New {activeTab === "fiction" ? "Fiction Piece" : "Folklore Entry"}
         </button>
@@ -223,7 +224,7 @@ export default function AdminFictionPage() {
           }}
           className={`pb-3 px-4 text-xs font-bold uppercase tracking-wider border-b-2 transition-colors cursor-pointer ${
             activeTab === "fiction"
-              ? "border-[var(--color-brand-green)] text-[var(--color-brand-green)]"
+              ? "border-(--color-brand-green) text-(--color-brand-green)"
               : "border-transparent text-neutral-500 hover:text-black"
           }`}
         >
@@ -237,7 +238,7 @@ export default function AdminFictionPage() {
           }}
           className={`pb-3 px-4 text-xs font-bold uppercase tracking-wider border-b-2 transition-colors cursor-pointer ${
             activeTab === "folklore"
-              ? "border-[var(--color-brand-green)] text-[var(--color-brand-green)]"
+              ? "border-(--color-brand-green) text-(--color-brand-green)"
               : "border-transparent text-neutral-500 hover:text-black"
           }`}
         >
@@ -252,7 +253,7 @@ export default function AdminFictionPage() {
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder={`Search ${activeTab === "fiction" ? "stories, poems, authors..." : "myths, oral histories, narrators..."}`}
-          className="w-full max-w-sm px-3.5 py-2 border-2 border-neutral-200 rounded-lg text-xs outline-none focus:border-[var(--color-brand-green)] bg-white"
+          className="w-full max-w-sm px-3.5 py-2 border-2 border-neutral-200 rounded-lg text-xs outline-none focus:border-(--color-brand-green) bg-white"
         />
         {searchQuery && (
           <button
@@ -267,7 +268,7 @@ export default function AdminFictionPage() {
       {/* Modal / Form */}
       {isModalOpen && (
         <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-          <div className="bg-white border-4 border-[var(--color-brand-border)] rounded-xl max-w-4xl w-full p-5 sm:p-8 my-auto max-h-[92vh] overflow-y-auto shadow-2xl flex flex-col gap-5">
+          <div className="bg-white border-4 border-(--color-brand-border) rounded-xl max-w-4xl w-full p-5 sm:p-8 my-auto max-h-[92vh] overflow-y-auto shadow-2xl flex flex-col gap-5">
             <div className="flex items-center justify-between border-b-2 border-neutral-200 pb-3">
               <div>
                 <h2 className="text-lg font-bold text-black">
@@ -299,11 +300,11 @@ export default function AdminFictionPage() {
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder={activeTab === "fiction" ? "e.g. Midnight City" : "e.g. The Legend of the Coast"}
-                  className="w-full px-3.5 py-2.5 border-2 border-neutral-300 rounded-lg font-normal text-sm focus:border-[var(--color-brand-green)] outline-none"
+                  className="w-full px-3.5 py-2.5 border-2 border-neutral-300 rounded-lg font-normal text-sm focus:border-(--color-brand-green) outline-none"
                 />
                 <div className="mt-1.5 flex items-center gap-2 text-[11px] font-mono text-neutral-500 bg-neutral-50 px-2.5 py-1 rounded border border-neutral-200">
                   <span className="font-sans font-bold text-neutral-700">Auto Slug:</span>
-                  <span className="text-[var(--color-brand-red)] truncate">
+                  <span className="text-(--color-brand-red) truncate">
                     /{activeTab}/{generatedSlug}
                   </span>
                 </div>
@@ -319,7 +320,7 @@ export default function AdminFictionPage() {
                     <Link
                       href="/admin/authors"
                       target="_blank"
-                      className="text-[10px] text-[var(--color-brand-red)] hover:underline font-bold"
+                      className="text-[10px] text-(--color-brand-red) hover:underline font-bold"
                     >
                       + Manage Authors
                     </Link>
@@ -337,7 +338,7 @@ export default function AdminFictionPage() {
                       required
                       value={authorOrNarrator}
                       onChange={(e) => setAuthorOrNarrator(e.target.value)}
-                      className="w-full px-3 py-2 border-2 border-neutral-300 rounded font-normal text-sm focus:border-[var(--color-brand-green)] outline-none bg-white cursor-pointer"
+                      className="w-full px-3 py-2 border-2 border-neutral-300 rounded font-normal text-sm focus:border-(--color-brand-green) outline-none bg-white cursor-pointer"
                     >
                       <option value="">-- Choose from Authors Directory --</option>
                       {authors.map((a) => (
@@ -373,7 +374,7 @@ export default function AdminFictionPage() {
                   <select
                     value={genreOrCategory}
                     onChange={(e) => setGenreOrCategory(e.target.value)}
-                    className="w-full px-3 py-2 border-2 border-neutral-300 rounded font-normal text-sm focus:border-[var(--color-brand-green)] outline-none bg-white cursor-pointer"
+                    className="w-full px-3 py-2 border-2 border-neutral-300 rounded font-normal text-sm focus:border-(--color-brand-green) outline-none bg-white cursor-pointer"
                   >
                     {(activeTab === "fiction" ? FICTION_GENRES : FOLKLORE_CATEGORIES).map((c) => (
                       <option key={c} value={c}>
@@ -390,7 +391,7 @@ export default function AdminFictionPage() {
                     required
                     value={date}
                     onChange={(e) => setDate(e.target.value)}
-                    className="w-full px-3 py-2 border-2 border-neutral-300 rounded font-normal text-sm focus:border-[var(--color-brand-green)] outline-none"
+                    className="w-full px-3 py-2 border-2 border-neutral-300 rounded font-normal text-sm focus:border-(--color-brand-green) outline-none"
                   />
                 </div>
               </div>
@@ -404,21 +405,19 @@ export default function AdminFictionPage() {
                 helpText="Directly upload cover photo, select from library, or paste image URL."
               />
 
-              {/* Spotify Embed (Folklore only) */}
-              {activeTab === "folklore" && (
-                <div>
-                  <label className="block text-neutral-700 uppercase mb-1">
-                    Spotify Embed / Audio Link (Optional)
-                  </label>
-                  <input
-                    type="text"
-                    value={spotifyUrl}
-                    onChange={(e) => setSpotifyUrl(e.target.value)}
-                    placeholder="https://open.spotify.com/embed/episode/..."
-                    className="w-full px-3 py-2 border-2 border-neutral-300 rounded font-normal text-sm focus:border-[var(--color-brand-green)] outline-none font-mono"
-                  />
-                </div>
-              )}
+              {/* Spotify Embed (Optional) */}
+              <div>
+                <label className="block text-neutral-700 uppercase mb-1">
+                  Spotify Embed / Audio Link (Optional)
+                </label>
+                <input
+                  type="text"
+                  value={spotifyUrl}
+                  onChange={(e) => setSpotifyUrl(e.target.value)}
+                  placeholder="https://open.spotify.com/embed/episode/..."
+                  className="w-full px-3 py-2 border-2 border-neutral-300 rounded font-normal text-sm focus:border-(--color-brand-green) outline-none font-mono"
+                />
+              </div>
 
               {/* 4. Additional Images Field */}
               <AdditionalImagesInput
@@ -447,7 +446,7 @@ export default function AdminFictionPage() {
                       ? "Glossary, references, or footnotes..."
                       : "Archival reference, collector notes, or audio transcript source..."
                   }
-                  className="w-full px-3 py-2 border-2 border-neutral-300 rounded font-normal text-sm focus:border-[var(--color-brand-green)] outline-none font-sans"
+                  className="w-full px-3 py-2 border-2 border-neutral-300 rounded font-normal text-sm focus:border-(--color-brand-green) outline-none font-sans"
                 />
               </div>
 
@@ -462,7 +461,7 @@ export default function AdminFictionPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-6 py-2.5 bg-[var(--color-brand-red)] hover:bg-[#520e0e] text-white rounded-lg font-bold transition-all shadow-sm cursor-pointer disabled:opacity-50"
+                  className="px-6 py-2.5 bg-(--color-brand-red) hover:bg-[#520e0e] text-white rounded-lg font-bold transition-all shadow-sm cursor-pointer disabled:opacity-50"
                 >
                   {submitting ? "Saving..." : editingItem?.id ? "Update Item" : "Publish Item"}
                 </button>
@@ -473,7 +472,7 @@ export default function AdminFictionPage() {
       )}
 
       {/* Table */}
-      <div className="bg-white border-2 border-[var(--color-brand-border)] rounded-xl overflow-hidden shadow-sm">
+      <div className="bg-white border-2 border-(--color-brand-border) rounded-xl overflow-hidden shadow-sm">
         {loading ? (
           <div className="p-8 text-center text-xs font-bold text-neutral-400">Loading...</div>
         ) : currentList.length === 0 ? (
@@ -486,7 +485,7 @@ export default function AdminFictionPage() {
               <span>⟷</span>
               <span>Swipe horizontally to view all columns</span>
             </div>
-            <table className="w-full min-w-[700px] text-left text-xs border-collapse">
+            <table className="w-full min-w-175 text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-neutral-50 border-b-2 border-neutral-200 text-neutral-600 uppercase font-bold">
                   <th className="p-3.5">Cover</th>

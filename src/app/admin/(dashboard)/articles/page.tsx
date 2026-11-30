@@ -25,6 +25,7 @@ export default function AdminArticlesPage() {
   const [domain, setDomain] = useState("Literature");
   const [date, setDate] = useState("");
   const [coverImage, setCoverImage] = useState("");
+  const [spotifyUrl, setSpotifyUrl] = useState("");
   const [additionalImages, setAdditionalImages] = useState<string[]>([]);
   const [content, setContent] = useState("");
 
@@ -64,6 +65,7 @@ export default function AdminArticlesPage() {
     setDomain("Literature");
     setDate(new Date().toISOString().split("T")[0]);
     setCoverImage("");
+    setSpotifyUrl("");
     setAdditionalImages([]);
     setContent("");
     setIsFormOpen(true);
@@ -76,6 +78,7 @@ export default function AdminArticlesPage() {
     setDomain(art.domain || "Literature");
     setDate(art.date ? art.date.slice(0, 10) : new Date().toISOString().split("T")[0]);
     setCoverImage(art.cover_image || "");
+    setSpotifyUrl(art.spotify_url || "");
     setAdditionalImages(Array.isArray(art.additional_images) ? art.additional_images : []);
     setContent(art.content || "");
     setIsFormOpen(true);
@@ -113,6 +116,7 @@ export default function AdminArticlesPage() {
       domain,
       date,
       cover_image: coverImage.trim() || null,
+      spotify_url: spotifyUrl.trim() || null,
       additional_images: additionalImages,
       content,
     };
@@ -144,7 +148,7 @@ export default function AdminArticlesPage() {
 
         <button
           onClick={handleOpenCreate}
-          className="px-4 py-2.5 bg-[var(--color-brand-red)] text-white text-xs font-bold uppercase tracking-wider rounded-lg hover:bg-[#520e0e] transition-all shadow-sm cursor-pointer self-start sm:self-auto"
+          className="px-4 py-2.5 bg-(--color-brand-red) text-white text-xs font-bold uppercase tracking-wider rounded-lg hover:bg-[#520e0e] transition-all shadow-sm cursor-pointer self-start sm:self-auto"
         >
           + Write New Article
         </button>
@@ -160,7 +164,7 @@ export default function AdminArticlesPage() {
       {/* Editor Modal / Form */}
       {isFormOpen && (
         <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-          <div className="bg-white border-4 border-[var(--color-brand-border)] rounded-xl max-w-4xl w-full p-5 sm:p-8 my-auto max-h-[92vh] overflow-y-auto shadow-2xl flex flex-col gap-5">
+          <div className="bg-white border-4 border-(--color-brand-border) rounded-xl max-w-4xl w-full p-5 sm:p-8 my-auto max-h-[92vh] overflow-y-auto shadow-2xl flex flex-col gap-5">
             <div className="flex items-center justify-between border-b-2 border-neutral-200 pb-3">
               <div>
                 <h2 className="text-lg font-bold text-black">
@@ -188,11 +192,11 @@ export default function AdminArticlesPage() {
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g. Who Gets to Remember a City?"
-                  className="w-full px-3.5 py-2.5 border-2 border-neutral-300 rounded-lg font-normal text-sm focus:border-[var(--color-brand-green)] outline-none"
+                  className="w-full px-3.5 py-2.5 border-2 border-neutral-300 rounded-lg font-normal text-sm focus:border-(--color-brand-green) outline-none"
                 />
                 <div className="mt-1.5 flex items-center gap-2 text-[11px] font-mono text-neutral-500 bg-neutral-50 px-2.5 py-1 rounded border border-neutral-200">
                   <span className="font-sans font-bold text-neutral-700">Auto Slug:</span>
-                  <span className="text-[var(--color-brand-red)] truncate">/articles/{generatedSlug}</span>
+                  <span className="text-(--color-brand-red) truncate">/articles/{generatedSlug}</span>
                 </div>
               </div>
 
@@ -204,7 +208,7 @@ export default function AdminArticlesPage() {
                     <Link
                       href="/admin/authors"
                       target="_blank"
-                      className="text-[10px] text-[var(--color-brand-red)] hover:underline font-bold"
+                      className="text-[10px] text-(--color-brand-red) hover:underline font-bold"
                     >
                       + Manage Authors
                     </Link>
@@ -223,7 +227,7 @@ export default function AdminArticlesPage() {
                         required
                         value={authorName}
                         onChange={(e) => setAuthorName(e.target.value)}
-                        className="w-full px-3 py-2 border-2 border-neutral-300 rounded font-normal text-sm focus:border-[var(--color-brand-green)] outline-none bg-white cursor-pointer"
+                        className="w-full px-3 py-2 border-2 border-neutral-300 rounded font-normal text-sm focus:border-(--color-brand-green) outline-none bg-white cursor-pointer"
                       >
                         <option value="">-- Choose Author from Directory --</option>
                         {authors.map((a) => (
@@ -256,7 +260,7 @@ export default function AdminArticlesPage() {
                   <select
                     value={domain}
                     onChange={(e) => setDomain(e.target.value)}
-                    className="w-full px-3 py-2 border-2 border-neutral-300 rounded font-normal text-sm focus:border-[var(--color-brand-green)] outline-none bg-white"
+                    className="w-full px-3 py-2 border-2 border-neutral-300 rounded font-normal text-sm focus:border-(--color-brand-green) outline-none bg-white"
                   >
                     {DOMAINS.map((d) => (
                       <option key={d} value={d}>
@@ -272,7 +276,7 @@ export default function AdminArticlesPage() {
                     type="date"
                     value={date}
                     onChange={(e) => setDate(e.target.value)}
-                    className="w-full px-3 py-2 border-2 border-neutral-300 rounded font-normal text-sm focus:border-[var(--color-brand-green)] outline-none"
+                    className="w-full px-3 py-2 border-2 border-neutral-300 rounded font-normal text-sm focus:border-(--color-brand-green) outline-none"
                   />
                 </div>
               </div>
@@ -285,6 +289,20 @@ export default function AdminArticlesPage() {
                 type="image"
                 helpText="Directly upload cover photo, select from library, or paste image URL."
               />
+
+              {/* Spotify Embed (Optional) */}
+              <div>
+                <label className="block text-neutral-700 uppercase mb-1">
+                  Spotify Embed / Audio Link (Optional)
+                </label>
+                <input
+                  type="text"
+                  value={spotifyUrl}
+                  onChange={(e) => setSpotifyUrl(e.target.value)}
+                  placeholder="https://open.spotify.com/embed/episode/..."
+                  className="w-full px-3 py-2 border-2 border-neutral-300 rounded font-normal text-sm focus:border-(--color-brand-green) outline-none font-mono"
+                />
+              </div>
 
               {/* 4. Additional Images Field */}
               <AdditionalImagesInput
@@ -313,7 +331,7 @@ export default function AdminArticlesPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-6 py-2.5 bg-[var(--color-brand-red)] hover:bg-[#520e0e] text-white rounded font-bold transition-colors cursor-pointer disabled:opacity-50"
+                  className="px-6 py-2.5 bg-(--color-brand-red) hover:bg-[#520e0e] text-white rounded font-bold transition-colors cursor-pointer disabled:opacity-50"
                 >
                   {submitting ? "Saving..." : editingArticle?.id ? "Save Changes" : "Publish Article"}
                 </button>
@@ -324,7 +342,7 @@ export default function AdminArticlesPage() {
       )}
 
       {/* Articles Table */}
-      <div className="bg-white border-2 border-[var(--color-brand-border)] rounded-xl overflow-hidden shadow-sm">
+      <div className="bg-white border-2 border-(--color-brand-border) rounded-xl overflow-hidden shadow-sm">
         {loading ? (
           <div className="p-8 text-center text-xs font-bold text-neutral-400">Loading articles...</div>
         ) : articles.length === 0 ? (
@@ -339,7 +357,7 @@ export default function AdminArticlesPage() {
               <span>⟷</span>
               <span>Swipe horizontally to view all columns</span>
             </div>
-            <table className="w-full min-w-[700px] text-left text-xs border-collapse">
+            <table className="w-full min-w-175 text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-neutral-50 border-b-2 border-neutral-200 text-neutral-600 uppercase tracking-wider font-bold">
                   <th className="p-3.5">Cover</th>

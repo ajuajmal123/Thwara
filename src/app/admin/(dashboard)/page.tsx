@@ -12,8 +12,8 @@ export default async function AdminOverviewPage() {
       count: stats?.articlesCount ?? 0,
       description: "Published critical commentaries, essays & memoirs",
       href: "/admin/articles",
-      color: "border-[var(--color-brand-border)]",
-      badgeColor: "bg-[var(--color-brand-green)]",
+      color: "border-(--color-brand-border)",
+      badgeColor: "bg-(--color-brand-green)",
       icon: "📝",
     },
     {
@@ -22,8 +22,8 @@ export default async function AdminOverviewPage() {
       badgeText: stats?.pendingSubmissions ? `${stats.pendingSubmissions} Pending` : "All Reviewed",
       description: "Incoming pitches, articles and uploaded documents",
       href: "/admin/submissions",
-      color: stats?.pendingSubmissions ? "border-[var(--color-brand-red)]" : "border-neutral-300",
-      badgeColor: stats?.pendingSubmissions ? "bg-[var(--color-brand-red)]" : "bg-neutral-600",
+      color: stats?.pendingSubmissions ? "border-(--color-brand-red)" : "border-neutral-300",
+      badgeColor: stats?.pendingSubmissions ? "bg-(--color-brand-red)" : "bg-neutral-600",
       icon: "📥",
     },
     {
@@ -31,8 +31,8 @@ export default async function AdminOverviewPage() {
       count: (stats?.fictionsCount ?? 0) + (stats?.folkloresCount ?? 0),
       description: "Short stories, poems, oral histories and myths",
       href: "/admin/fiction",
-      color: "border-[var(--color-brand-border)]",
-      badgeColor: "bg-[var(--color-brand-green)]",
+      color: "border-(--color-brand-border)",
+      badgeColor: "bg-(--color-brand-green)",
       icon: "📖",
     },
     {
@@ -40,8 +40,8 @@ export default async function AdminOverviewPage() {
       count: stats?.tellingsCount ?? 0,
       description: "Audio stories, podcasts, and creator interviews",
       href: "/admin/tellings",
-      color: "border-[var(--color-brand-border)]",
-      badgeColor: "bg-[var(--color-brand-green)]",
+      color: "border-(--color-brand-border)",
+      badgeColor: "bg-(--color-brand-green)",
       icon: "🎧",
     },
     {
@@ -49,8 +49,8 @@ export default async function AdminOverviewPage() {
       count: stats?.webzinesCount ?? 0,
       description: "Curated digital issues and multimedia exhibits",
       href: "/admin/webzine",
-      color: "border-[var(--color-brand-border)]",
-      badgeColor: "bg-[var(--color-brand-green)]",
+      color: "border-(--color-brand-border)",
+      badgeColor: "bg-(--color-brand-green)",
       icon: "🗞️",
     },
     {
@@ -58,8 +58,8 @@ export default async function AdminOverviewPage() {
       count: stats?.authorsCount ?? 0,
       description: "Writers, translators, narrators & biographers",
       href: "/admin/authors",
-      color: "border-[var(--color-brand-border)]",
-      badgeColor: "bg-[var(--color-brand-green)]",
+      color: "border-(--color-brand-border)",
+      badgeColor: "bg-(--color-brand-green)",
       icon: "👥",
     },
   ];
@@ -67,9 +67,9 @@ export default async function AdminOverviewPage() {
   return (
     <div className="flex flex-col gap-8">
       {/* Welcome banner */}
-      <div className="bg-white border-4 border-[var(--color-brand-border)] rounded-xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="bg-white border-4 border-(--color-brand-border) rounded-xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="flex flex-col gap-2">
-          <span className="text-xs font-bold uppercase tracking-widest text-[var(--color-brand-red)]">
+          <span className="text-xs font-bold uppercase tracking-widest text-(--color-brand-red)">
             Platform Management
           </span>
           <h1 className="text-3xl font-bold text-black tracking-tight">Editorial Control Room</h1>
@@ -81,13 +81,13 @@ export default async function AdminOverviewPage() {
         <div className="flex flex-wrap items-center gap-3">
           <Link
             href="/admin/articles"
-            className="px-4 py-2.5 bg-[var(--color-brand-red)] text-white text-xs font-bold uppercase tracking-wider rounded-lg hover:bg-[#520e0e] transition-colors shadow-sm"
+            className="px-4 py-2.5 bg-(--color-brand-red) text-white text-xs font-bold uppercase tracking-wider rounded-lg hover:bg-[#520e0e] transition-colors shadow-sm"
           >
             + New Article
           </Link>
           <Link
             href="/admin/media"
-            className="px-4 py-2.5 bg-white border-2 border-[var(--color-brand-border)] text-black text-xs font-bold uppercase tracking-wider rounded-lg hover:bg-neutral-50 transition-colors"
+            className="px-4 py-2.5 bg-white border-2 border-(--color-brand-border) text-black text-xs font-bold uppercase tracking-wider rounded-lg hover:bg-neutral-50 transition-colors"
           >
             Upload Media
           </Link>
@@ -116,13 +116,13 @@ export default async function AdminOverviewPage() {
                 <span className="text-4xl font-bold text-black">{card.count}</span>
                 <span className="text-xs uppercase tracking-wider font-bold text-neutral-400">Total</span>
               </div>
-              <h2 className="text-lg font-bold text-black group-hover:text-[var(--color-brand-red)] transition-colors">
+              <h2 className="text-lg font-bold text-black group-hover:text-(--color-brand-red) transition-colors">
                 {card.title}
               </h2>
               <p className="text-xs text-neutral-500 mt-1">{card.description}</p>
             </div>
 
-            <div className="mt-5 pt-3 border-t border-neutral-100 flex items-center justify-between text-xs font-bold text-[var(--color-brand-green)] group-hover:translate-x-1 transition-transform">
+            <div className="mt-5 pt-3 border-t border-neutral-100 flex items-center justify-between text-xs font-bold text-(--color-brand-green) group-hover:translate-x-1 transition-transform">
               <span>Open Manager</span>
               <span>→</span>
             </div>

@@ -33,6 +33,7 @@ CREATE TABLE IF NOT EXISTS public.articles (
     author_photo TEXT,
     author_description TEXT,
     reference TEXT,
+    spotify_url TEXT,
     content TEXT,
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
@@ -51,6 +52,7 @@ CREATE TABLE IF NOT EXISTS public.fictions (
     author_photo TEXT,
     author_description TEXT,
     notes TEXT,
+    spotify_url TEXT,
     content TEXT,
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
@@ -120,6 +122,11 @@ CREATE TABLE IF NOT EXISTS public.submissions (
     status TEXT DEFAULT 'Pending', -- 'Pending', 'Under Review', 'Accepted', 'Rejected'
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
+
+-- Migration for existing databases: optional Spotify embed on every content type
+ALTER TABLE public.articles ADD COLUMN IF NOT EXISTS spotify_url TEXT;
+ALTER TABLE public.fictions ADD COLUMN IF NOT EXISTS spotify_url TEXT;
+ALTER TABLE public.folklores ADD COLUMN IF NOT EXISTS spotify_url TEXT;
 
 -- ==============================================================================
 -- 3. INDEXES FOR PERFORMANCE

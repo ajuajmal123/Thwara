@@ -221,7 +221,7 @@ export default function AdminWebzinePage() {
 
         <button
           onClick={handleOpenCreate}
-          className="px-4 py-2.5 bg-[var(--color-brand-red)] text-white text-xs font-bold uppercase tracking-wider rounded-lg hover:bg-[#520e0e] transition-all shadow-sm cursor-pointer self-start sm:self-auto"
+          className="px-4 py-2.5 bg-(--color-brand-red) text-white text-xs font-bold uppercase tracking-wider rounded-lg hover:bg-[#520e0e] transition-all shadow-sm cursor-pointer self-start sm:self-auto"
         >
           + Curate New Issue
         </button>
@@ -239,7 +239,7 @@ export default function AdminWebzinePage() {
       {/* Modal for Curating / Editing an Issue */}
       {isModalOpen && (
         <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-          <div className="bg-white border-4 border-[var(--color-brand-border)] rounded-xl max-w-4xl w-full p-5 sm:p-7 my-auto max-h-[92vh] overflow-y-auto shadow-2xl flex flex-col gap-5">
+          <div className="bg-white border-4 border-(--color-brand-border) rounded-xl max-w-4xl w-full p-5 sm:p-7 my-auto max-h-[92vh] overflow-y-auto shadow-2xl flex flex-col gap-5">
             <div className="flex items-center justify-between border-b-2 border-neutral-200 pb-3">
               <div>
                 <h2 className="text-lg font-bold text-black flex items-center gap-2">
@@ -268,11 +268,11 @@ export default function AdminWebzinePage() {
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g. Monsoon Notes: Voices from the Margin"
-                  className="w-full px-3.5 py-2.5 border-2 border-neutral-300 rounded-lg font-normal text-sm focus:border-[var(--color-brand-green)] outline-none"
+                  className="w-full px-3.5 py-2.5 border-2 border-neutral-300 rounded-lg font-normal text-sm focus:border-(--color-brand-green) outline-none"
                 />
                 <div className="mt-1.5 flex items-center gap-2 text-[11px] font-mono text-neutral-500 bg-neutral-50 px-2.5 py-1 rounded border border-neutral-200">
                   <span className="font-sans font-bold text-neutral-700">Auto Slug:</span>
-                  <span className="text-[var(--color-brand-red)] truncate">/webzine/{generatedSlug}</span>
+                  <span className="text-(--color-brand-red) truncate">/webzine/{generatedSlug}</span>
                 </div>
               </div>
 
@@ -286,7 +286,7 @@ export default function AdminWebzinePage() {
                     value={issueNumber}
                     onChange={(e) => setIssueNumber(e.target.value)}
                     placeholder="e.g. 01"
-                    className="w-full px-3 py-2 border-2 border-neutral-300 rounded font-normal text-sm focus:border-[var(--color-brand-green)] outline-none"
+                    className="w-full px-3 py-2 border-2 border-neutral-300 rounded font-normal text-sm focus:border-(--color-brand-green) outline-none"
                   />
                 </div>
 
@@ -295,7 +295,7 @@ export default function AdminWebzinePage() {
                   <select
                     value={domain}
                     onChange={(e) => setDomain(e.target.value)}
-                    className="w-full px-3 py-2 border-2 border-neutral-300 rounded font-normal text-sm focus:border-[var(--color-brand-green)] outline-none bg-white cursor-pointer"
+                    className="w-full px-3 py-2 border-2 border-neutral-300 rounded font-normal text-sm focus:border-(--color-brand-green) outline-none bg-white cursor-pointer"
                   >
                     {DOMAINS.map((d) => (
                       <option key={d} value={d}>
@@ -313,7 +313,7 @@ export default function AdminWebzinePage() {
                     value={date}
                     onChange={(e) => setDate(e.target.value)}
                     placeholder="e.g. Oct 2026 or Monsoon 2026"
-                    className="w-full px-3 py-2 border-2 border-neutral-300 rounded font-normal text-sm focus:border-[var(--color-brand-green)] outline-none"
+                    className="w-full px-3 py-2 border-2 border-neutral-300 rounded font-normal text-sm focus:border-(--color-brand-green) outline-none"
                   />
                 </div>
               </div>
@@ -335,14 +335,14 @@ export default function AdminWebzinePage() {
                   value={excerpt}
                   onChange={(e) => setExcerpt(e.target.value)}
                   placeholder="Short introductory note explaining the theme and significance of this curated edition..."
-                  className="w-full px-3 py-2 border-2 border-neutral-300 rounded font-normal text-sm focus:border-[var(--color-brand-green)] outline-none"
+                  className="w-full px-3 py-2 border-2 border-neutral-300 rounded font-normal text-sm focus:border-(--color-brand-green) outline-none"
                 />
               </div>
 
               {/* ───────────────────────────────────────────────────────── */}
               {/* CURATION: SELECT EXISTING WORKS FROM OTHER SECTIONS      */}
               {/* ───────────────────────────────────────────────────────── */}
-              <div className="border-2 border-[var(--color-brand-border)] rounded-xl p-4 bg-neutral-50/70 flex flex-col gap-3">
+              <div className="border-2 border-(--color-brand-border) rounded-xl p-4 bg-neutral-50/70 flex flex-col gap-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b pb-3">
                   <div>
                     <h3 className="text-sm font-bold text-black uppercase tracking-tight flex items-center gap-1.5">
@@ -354,7 +354,7 @@ export default function AdminWebzinePage() {
                     </p>
                   </div>
 
-                  <span className="bg-[var(--color-brand-red)] text-white text-[11px] font-bold px-2.5 py-1 rounded-full whitespace-nowrap self-start sm:self-auto">
+                  <span className="bg-(--color-brand-red) text-white text-[11px] font-bold px-2.5 py-1 rounded-full whitespace-nowrap self-start sm:self-auto">
                     {totalCurated} Works Selected
                   </span>
                 </div>
@@ -369,7 +369,7 @@ export default function AdminWebzinePage() {
                     }}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                       curationTab === "articles"
-                        ? "bg-[var(--color-brand-green)] text-white shadow-xs"
+                        ? "bg-(--color-brand-green) text-white shadow-xs"
                         : "bg-white text-neutral-700 border border-neutral-300 hover:bg-neutral-100"
                     }`}
                   >
@@ -384,7 +384,7 @@ export default function AdminWebzinePage() {
                     }}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                       curationTab === "fictions"
-                        ? "bg-[var(--color-brand-green)] text-white shadow-xs"
+                        ? "bg-(--color-brand-green) text-white shadow-xs"
                         : "bg-white text-neutral-700 border border-neutral-300 hover:bg-neutral-100"
                     }`}
                   >
@@ -399,7 +399,7 @@ export default function AdminWebzinePage() {
                     }}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                       curationTab === "folklores"
-                        ? "bg-[var(--color-brand-green)] text-white shadow-xs"
+                        ? "bg-(--color-brand-green) text-white shadow-xs"
                         : "bg-white text-neutral-700 border border-neutral-300 hover:bg-neutral-100"
                     }`}
                   >
@@ -414,7 +414,7 @@ export default function AdminWebzinePage() {
                     }}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                       curationTab === "tellings"
-                        ? "bg-[var(--color-brand-green)] text-white shadow-xs"
+                        ? "bg-(--color-brand-green) text-white shadow-xs"
                         : "bg-white text-neutral-700 border border-neutral-300 hover:bg-neutral-100"
                     }`}
                   >
@@ -459,7 +459,7 @@ export default function AdminWebzinePage() {
                                   onChange={() =>
                                     toggleItemSelection(art.id, selectedArticles, setSelectedArticles)
                                   }
-                                  className="w-4 h-4 accent-[var(--color-brand-green)] cursor-pointer"
+                                  className="w-4 h-4 accent-(--color-brand-green) cursor-pointer"
                                 />
                                 <div>
                                   <span className="text-xs text-black block">{art.title}</span>
@@ -501,7 +501,7 @@ export default function AdminWebzinePage() {
                                   onChange={() =>
                                     toggleItemSelection(fic.id, selectedFictions, setSelectedFictions)
                                   }
-                                  className="w-4 h-4 accent-[var(--color-brand-green)] cursor-pointer"
+                                  className="w-4 h-4 accent-(--color-brand-green) cursor-pointer"
                                 />
                                 <div>
                                   <span className="text-xs text-black block">{fic.title}</span>
@@ -543,7 +543,7 @@ export default function AdminWebzinePage() {
                                   onChange={() =>
                                     toggleItemSelection(fol.id, selectedFolklores, setSelectedFolklores)
                                   }
-                                  className="w-4 h-4 accent-[var(--color-brand-green)] cursor-pointer"
+                                  className="w-4 h-4 accent-(--color-brand-green) cursor-pointer"
                                 />
                                 <div>
                                   <span className="text-xs text-black block">{fol.title}</span>
@@ -585,7 +585,7 @@ export default function AdminWebzinePage() {
                                   onChange={() =>
                                     toggleItemSelection(tel.id, selectedTellings, setSelectedTellings)
                                   }
-                                  className="w-4 h-4 accent-[var(--color-brand-green)] cursor-pointer"
+                                  className="w-4 h-4 accent-(--color-brand-green) cursor-pointer"
                                 />
                                 <div>
                                   <span className="text-xs text-black block">{tel.title}</span>
@@ -611,7 +611,7 @@ export default function AdminWebzinePage() {
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Detailed context and narrative architecture of this edition..."
-                  className="w-full px-3 py-2 border-2 border-neutral-300 rounded font-normal text-sm focus:border-[var(--color-brand-green)] outline-none font-serif"
+                  className="w-full px-3 py-2 border-2 border-neutral-300 rounded font-normal text-sm focus:border-(--color-brand-green) outline-none font-serif"
                 />
               </div>
 
@@ -627,7 +627,7 @@ export default function AdminWebzinePage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-6 py-2.5 bg-[var(--color-brand-red)] hover:bg-[#520e0e] text-white rounded-lg font-bold transition-all shadow-sm cursor-pointer disabled:opacity-50"
+                  className="px-6 py-2.5 bg-(--color-brand-red) hover:bg-[#520e0e] text-white rounded-lg font-bold transition-all shadow-sm cursor-pointer disabled:opacity-50"
                 >
                   {submitting ? "Saving..." : editingItem?.id ? "Update Issue" : "Publish Curated Issue"}
                 </button>
@@ -647,7 +647,7 @@ export default function AdminWebzinePage() {
             <span>No webzine issues found.</span>
             <button
               onClick={handleOpenCreate}
-              className="mt-2 text-[var(--color-brand-red)] hover:underline font-bold text-xs cursor-pointer"
+              className="mt-2 text-(--color-brand-red) hover:underline font-bold text-xs cursor-pointer"
             >
               + Curate the first Webzine issue
             </button>
@@ -663,14 +663,14 @@ export default function AdminWebzinePage() {
             return (
               <div
                 key={issue.id}
-                className="bg-white border-2 border-[var(--color-brand-border)] rounded-xl overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow"
+                className="bg-white border-2 border-(--color-brand-border) rounded-xl overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow"
               >
                 {issue.cover_image && (
                   <img src={issue.cover_image} alt="" className="w-full h-44 object-cover border-b" />
                 )}
                 <div className="p-5 flex flex-col gap-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--color-brand-red)]">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-(--color-brand-red)">
                       Issue {issue.issue_number || "01"}
                     </span>
                     <span className="text-[10px] font-bold text-neutral-400">{issue.date}</span>

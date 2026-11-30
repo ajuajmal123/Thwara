@@ -1,10 +1,10 @@
 export default function MeaningSection() {
     return (
-        <section className="bg-[var(--color-brand-black)] text-[var(--color-background)] border-b-[0.5px] border-[var(--color-brand-black)] overflow-hidden">
+        <section className="bg-(--color-brand-black) text-(--color-background) border-b-[0.5px] border-(--color-brand-black) overflow-hidden">
             <div className="flex flex-col md:flex-row w-full">
 
                 {/* Dictionary Entry Visual Block */}
-                <div className="w-full md:w-1/2 lg:w-[40%] flex flex-col justify-end p-8 sm:p-12 lg:p-16 border-b-[0.5px] md:border-b-0 md:border-r-[0.5px] border-neutral-800 lg:min-h-[600px]">
+                <div className="w-full md:w-1/2 lg:w-[40%] flex flex-col justify-end p-8 sm:p-12 lg:p-16 border-b-[0.5px] md:border-b-0 md:border-r-[0.5px] border-neutral-800 lg:min-h-150">
                     <div className="mb-auto">
                         <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-neutral-500">
                             Etymology & Definition
@@ -26,17 +26,17 @@ export default function MeaningSection() {
                 </div>
 
                 {/* Encyclopedic Meaning Execution */}
-                <div className="w-full md:w-1/2 lg:w-[60%] flex flex-col justify-center p-8 sm:p-12 lg:p-24 selection:bg-white selection:text-[var(--color-brand-black)]">
+                <div className="w-full md:w-1/2 lg:w-[60%] flex flex-col justify-center p-8 sm:p-12 lg:p-24 selection:bg-white selection:text-(--color-brand-black)">
 
                     <div className="flex gap-4 items-baseline mb-6">
-                        <span className="text-[10px] font-bold text-[var(--color-brand-red)] w-4 font-serif">1.</span>
+                        <span className="text-[10px] font-bold text-(--color-brand-red) w-4 font-serif">1.</span>
                         <h3 className="text-2xl sm:text-3xl md:text-4xl font-serif tracking-tight text-white leading-tight max-w-sm">
                             An intense urge; an inner compulsion.
                         </h3>
                     </div>
 
                     <div className="flex gap-4 items-baseline mb-12">
-                        <span className="text-[10px] font-bold text-[var(--color-brand-red)] w-4 font-serif">2.</span>
+                        <span className="text-[10px] font-bold text-(--color-brand-red) w-4 font-serif">2.</span>
                         <div className="flex flex-col gap-3">
                             <span className="text-lg md:text-2xl font-serif text-neutral-300 italic max-w-md">
                                 &ldquo;An urge to explore, to act, to create.&rdquo;

@@ -131,13 +131,13 @@ export default function DirectMediaUpload({
       {/* Field Label & Top Actions */}
       <div className="flex items-center justify-between">
         <label className="text-neutral-700 uppercase font-bold text-xs tracking-wider">
-          {label} {required && <span className="text-[var(--color-brand-red)]">*</span>}
+          {label} {required && <span className="text-(--color-brand-red)">*</span>}
         </label>
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={openLibrary}
-            className="text-[11px] font-bold text-[var(--color-brand-red)] hover:underline flex items-center gap-1 cursor-pointer"
+            className="text-[11px] font-bold text-(--color-brand-red) hover:underline flex items-center gap-1 cursor-pointer"
           >
             <span>🖼️</span>
             <span>Browse Library</span>
@@ -175,7 +175,7 @@ export default function DirectMediaUpload({
           onDrop={handleDrop}
           className={`border-2 border-dashed rounded-xl p-4 sm:p-5 flex flex-col items-center justify-center text-center gap-3 transition-colors ${
             dragOver
-              ? "border-[var(--color-brand-red)] bg-red-50/50"
+              ? "border-(--color-brand-red) bg-red-50/50"
               : "border-neutral-300 bg-neutral-50 hover:bg-neutral-100/60"
           }`}
         >
@@ -195,8 +195,8 @@ export default function DirectMediaUpload({
           <div>
             <p className="text-xs font-bold text-neutral-800">
               {uploading ? (
-                <span className="text-[var(--color-brand-red)] flex items-center gap-2">
-                  <span className="w-3 h-3 border-2 border-[var(--color-brand-red)] border-t-transparent rounded-full animate-spin inline-block" />
+                <span className="text-(--color-brand-red) flex items-center gap-2">
+                  <span className="w-3 h-3 border-2 border-(--color-brand-red) border-t-transparent rounded-full animate-spin inline-block" />
                   Uploading to Supabase Storage...
                 </span>
               ) : (
@@ -213,7 +213,7 @@ export default function DirectMediaUpload({
               type="button"
               disabled={uploading}
               onClick={() => fileInputRef.current?.click()}
-              className="px-4 py-2 bg-[var(--color-brand-red)] hover:bg-[#520e0e] text-white text-xs font-bold uppercase tracking-wider rounded-lg shadow-xs transition-colors cursor-pointer disabled:opacity-50 flex items-center gap-1.5"
+              className="px-4 py-2 bg-(--color-brand-red) hover:bg-[#520e0e] text-white text-xs font-bold uppercase tracking-wider rounded-lg shadow-xs transition-colors cursor-pointer disabled:opacity-50 flex items-center gap-1.5"
             >
               <span>📁</span>
               <span>{uploading ? "Uploading..." : `Choose ${type === "audio" ? "Audio" : "File"} from Device`}</span>
@@ -222,7 +222,7 @@ export default function DirectMediaUpload({
         </div>
       ) : (
         /* Preview Card when media URL is set */
-        <div className="p-3 bg-neutral-50 border-2 border-[var(--color-brand-border)] rounded-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-xs">
+        <div className="p-3 bg-neutral-50 border-2 border-(--color-brand-border) rounded-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-xs">
           <div className="flex items-center gap-3 min-w-0 flex-1">
             {type === "image" ? (
               <div className="w-16 h-16 rounded-lg overflow-hidden border border-neutral-300 bg-white shrink-0 flex items-center justify-center">
@@ -303,7 +303,7 @@ export default function DirectMediaUpload({
             value={value || ""}
             onChange={(e) => onChange(e.target.value)}
             placeholder={placeholder}
-            className="w-full px-3 py-2 border-2 border-neutral-300 rounded font-normal text-xs sm:text-sm focus:border-[var(--color-brand-green)] outline-none font-mono"
+            className="w-full px-3 py-2 border-2 border-neutral-300 rounded font-normal text-xs sm:text-sm focus:border-(--color-brand-green) outline-none font-mono"
           />
         </div>
       )}
@@ -311,7 +311,7 @@ export default function DirectMediaUpload({
       {/* Media Library Inline Modal */}
       {isLibraryOpen && (
         <div className="fixed inset-0 bg-black/60 z-[70] flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div className="bg-white border-4 border-[var(--color-brand-border)] rounded-xl max-w-4xl w-full p-5 sm:p-6 my-auto max-h-[88vh] overflow-y-auto shadow-2xl flex flex-col gap-4">
+          <div className="bg-white border-4 border-(--color-brand-border) rounded-xl max-w-4xl w-full p-5 sm:p-6 my-auto max-h-[88vh] overflow-y-auto shadow-2xl flex flex-col gap-4">
             <div className="flex items-center justify-between border-b-2 border-neutral-200 pb-3">
               <div>
                 <h3 className="text-base font-bold text-black flex items-center gap-2">
@@ -338,12 +338,12 @@ export default function DirectMediaUpload({
                 placeholder="Search uploads by filename..."
                 value={librarySearch}
                 onChange={(e) => setLibrarySearch(e.target.value)}
-                className="px-3 py-2 border-2 border-neutral-300 rounded-lg text-xs font-normal outline-none focus:border-[var(--color-brand-green)] flex-1"
+                className="px-3 py-2 border-2 border-neutral-300 rounded-lg text-xs font-normal outline-none focus:border-(--color-brand-green) flex-1"
               />
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="px-4 py-2 bg-[var(--color-brand-red)] hover:bg-[#520e0e] text-white text-xs font-bold rounded-lg cursor-pointer shrink-0"
+                className="px-4 py-2 bg-(--color-brand-red) hover:bg-[#520e0e] text-white text-xs font-bold rounded-lg cursor-pointer shrink-0"
               >
                 + Upload New File
               </button>
@@ -364,7 +364,7 @@ export default function DirectMediaUpload({
                   <div
                     key={file.name}
                     onClick={() => handleSelectFromLibrary(file.url)}
-                    className="border-2 border-neutral-200 hover:border-[var(--color-brand-red)] rounded-lg overflow-hidden p-1.5 flex flex-col justify-between cursor-pointer group bg-neutral-50 hover:bg-red-50/20 transition-all"
+                    className="border-2 border-neutral-200 hover:border-(--color-brand-red) rounded-lg overflow-hidden p-1.5 flex flex-col justify-between cursor-pointer group bg-neutral-50 hover:bg-red-50/20 transition-all"
                   >
                     <div className="aspect-video w-full rounded overflow-hidden bg-neutral-200 flex items-center justify-center">
                       <img
@@ -377,7 +377,7 @@ export default function DirectMediaUpload({
                     <span className="text-[10px] font-mono text-neutral-700 truncate mt-1.5 block">
                       {file.name}
                     </span>
-                    <span className="text-[9px] text-[var(--color-brand-red)] font-bold uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity">
+                    <span className="text-[9px] text-(--color-brand-red) font-bold uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity">
                       Select ↗
                     </span>
                   </div>

@@ -108,7 +108,7 @@ export default function AdditionalImagesInput({
         <button
           type="button"
           onClick={openLibrary}
-          className="text-[11px] font-bold text-[var(--color-brand-red)] hover:underline flex items-center gap-1 cursor-pointer"
+          className="text-[11px] font-bold text-(--color-brand-red) hover:underline flex items-center gap-1 cursor-pointer"
         >
           <span>🖼️</span>
           <span>Pick from Media Library</span>
@@ -137,7 +137,7 @@ export default function AdditionalImagesInput({
           type="button"
           disabled={uploading}
           onClick={() => fileInputRef.current?.click()}
-          className="px-4 py-2 bg-[var(--color-brand-red)] hover:bg-[#520e0e] text-white font-bold rounded text-xs shrink-0 cursor-pointer transition-colors disabled:opacity-50 flex items-center justify-center gap-1.5 shadow-xs"
+          className="px-4 py-2 bg-(--color-brand-red) hover:bg-[#520e0e] text-white font-bold rounded text-xs shrink-0 cursor-pointer transition-colors disabled:opacity-50 flex items-center justify-center gap-1.5 shadow-xs"
         >
           <span>📁</span>
           <span>{uploadProgress || (uploading ? "Uploading..." : "Direct Upload Images")}</span>
@@ -155,7 +155,7 @@ export default function AdditionalImagesInput({
               }
             }}
             placeholder="Or paste image URL here and click + Add"
-            className="w-full px-3 py-2 border-2 border-neutral-300 rounded font-normal text-xs sm:text-sm focus:border-[var(--color-brand-green)] outline-none min-w-0"
+            className="w-full px-3 py-2 border-2 border-neutral-300 rounded font-normal text-xs sm:text-sm focus:border-(--color-brand-green) outline-none min-w-0"
           />
           <button
             type="button"
@@ -202,7 +202,7 @@ export default function AdditionalImagesInput({
       {/* Media Library Picker Modal */}
       {isLibraryOpen && (
         <div className="fixed inset-0 bg-black/60 z-[75] flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div className="bg-white border-4 border-[var(--color-brand-border)] rounded-xl max-w-4xl w-full p-5 sm:p-6 my-auto max-h-[88vh] overflow-y-auto shadow-2xl flex flex-col gap-4">
+          <div className="bg-white border-4 border-(--color-brand-border) rounded-xl max-w-4xl w-full p-5 sm:p-6 my-auto max-h-[88vh] overflow-y-auto shadow-2xl flex flex-col gap-4">
             <div className="flex items-center justify-between border-b-2 border-neutral-200 pb-3">
               <div>
                 <h3 className="text-base font-bold text-black flex items-center gap-2">
@@ -228,12 +228,12 @@ export default function AdditionalImagesInput({
                 placeholder="Search uploads by filename..."
                 value={librarySearch}
                 onChange={(e) => setLibrarySearch(e.target.value)}
-                className="px-3 py-2 border-2 border-neutral-300 rounded-lg text-xs font-normal outline-none focus:border-[var(--color-brand-green)] flex-1"
+                className="px-3 py-2 border-2 border-neutral-300 rounded-lg text-xs font-normal outline-none focus:border-(--color-brand-green) flex-1"
               />
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="px-4 py-2 bg-[var(--color-brand-red)] hover:bg-[#520e0e] text-white text-xs font-bold rounded-lg cursor-pointer shrink-0"
+                className="px-4 py-2 bg-(--color-brand-red) hover:bg-[#520e0e] text-white text-xs font-bold rounded-lg cursor-pointer shrink-0"
               >
                 + Direct Upload File
               </button>
@@ -258,7 +258,7 @@ export default function AdditionalImagesInput({
                       className={`border-2 rounded-lg overflow-hidden p-1.5 flex flex-col justify-between cursor-pointer group transition-all ${
                         alreadyAdded
                           ? "border-emerald-500 bg-emerald-50/50 opacity-80"
-                          : "border-neutral-200 hover:border-[var(--color-brand-red)] bg-neutral-50"
+                          : "border-neutral-200 hover:border-(--color-brand-red) bg-neutral-50"
                       }`}
                     >
                       <div className="aspect-video w-full rounded overflow-hidden bg-neutral-200 flex items-center justify-center">

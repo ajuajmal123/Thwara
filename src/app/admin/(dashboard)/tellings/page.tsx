@@ -147,7 +147,7 @@ export default function AdminTellingsPage() {
 
         <button
           onClick={handleOpenCreate}
-          className="px-4 py-2.5 bg-[var(--color-brand-red)] text-white text-xs font-bold uppercase tracking-wider rounded-lg hover:bg-[#520e0e] transition-all shadow-sm cursor-pointer self-start sm:self-auto"
+          className="px-4 py-2.5 bg-(--color-brand-red) text-white text-xs font-bold uppercase tracking-wider rounded-lg hover:bg-[#520e0e] transition-all shadow-sm cursor-pointer self-start sm:self-auto"
         >
           + Add New Telling
         </button>
@@ -180,7 +180,7 @@ export default function AdminTellingsPage() {
                 onClick={() => setActiveCategory(cat)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
                   active
-                    ? "bg-[var(--color-brand-green)] text-white shadow-xs"
+                    ? "bg-(--color-brand-green) text-white shadow-xs"
                     : "bg-white text-neutral-600 hover:bg-neutral-100 border border-neutral-200"
                 }`}
               >
@@ -196,7 +196,7 @@ export default function AdminTellingsPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search audio titles..."
-            className="px-3 py-1.5 border-2 border-neutral-200 rounded-lg text-xs outline-none focus:border-[var(--color-brand-green)] bg-white w-full sm:w-56"
+            className="px-3 py-1.5 border-2 border-neutral-200 rounded-lg text-xs outline-none focus:border-(--color-brand-green) bg-white w-full sm:w-56"
           />
           {searchQuery && (
             <button
@@ -212,7 +212,7 @@ export default function AdminTellingsPage() {
       {/* Modal / Form */}
       {isModalOpen && (
         <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-          <div className="bg-white border-4 border-[var(--color-brand-border)] rounded-xl max-w-2xl w-full p-5 sm:p-7 my-auto max-h-[92vh] overflow-y-auto shadow-2xl flex flex-col gap-5">
+          <div className="bg-white border-4 border-(--color-brand-border) rounded-xl max-w-2xl w-full p-5 sm:p-7 my-auto max-h-[92vh] overflow-y-auto shadow-2xl flex flex-col gap-5">
             <div className="flex items-center justify-between border-b-2 border-neutral-200 pb-3">
               <div>
                 <h2 className="text-lg font-bold text-black flex items-center gap-2">
@@ -241,7 +241,7 @@ export default function AdminTellingsPage() {
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g. Voices of the River — Episode 01"
-                  className="w-full px-3.5 py-2.5 border-2 border-neutral-300 rounded-lg font-normal text-sm focus:border-[var(--color-brand-green)] outline-none"
+                  className="w-full px-3.5 py-2.5 border-2 border-neutral-300 rounded-lg font-normal text-sm focus:border-(--color-brand-green) outline-none"
                 />
               </div>
 
@@ -250,7 +250,7 @@ export default function AdminTellingsPage() {
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full px-3 py-2 border-2 border-neutral-300 rounded-lg font-normal text-sm focus:border-[var(--color-brand-green)] outline-none bg-white cursor-pointer"
+                  className="w-full px-3 py-2 border-2 border-neutral-300 rounded-lg font-normal text-sm focus:border-(--color-brand-green) outline-none bg-white cursor-pointer"
                 >
                   {CATEGORIES.map((cat) => (
                     <option key={cat} value={cat}>
@@ -280,7 +280,7 @@ export default function AdminTellingsPage() {
                   value={spotifyUrl}
                   onChange={(e) => setSpotifyUrl(e.target.value)}
                   placeholder="https://open.spotify.com/embed/episode/7makk4oTQel546B0PZlDM5"
-                  className="w-full px-3 py-2 border-2 border-neutral-300 rounded-lg font-normal text-sm focus:border-[var(--color-brand-green)] outline-none font-mono"
+                  className="w-full px-3 py-2 border-2 border-neutral-300 rounded-lg font-normal text-sm focus:border-(--color-brand-green) outline-none font-mono"
                 />
                 {spotifyUrl && spotifyUrl.includes("spotify.com") && (
                   <div className="mt-2 p-2 bg-neutral-50 rounded border border-neutral-200">
@@ -322,7 +322,7 @@ export default function AdminTellingsPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-6 py-2.5 bg-[var(--color-brand-red)] hover:bg-[#520e0e] text-white rounded-lg font-bold transition-all shadow-sm cursor-pointer disabled:opacity-50"
+                  className="px-6 py-2.5 bg-(--color-brand-red) hover:bg-[#520e0e] text-white rounded-lg font-bold transition-all shadow-sm cursor-pointer disabled:opacity-50"
                 >
                   {submitting ? "Saving..." : editingItem?.id ? "Update Telling" : "Publish Telling"}
                 </button>
@@ -333,7 +333,7 @@ export default function AdminTellingsPage() {
       )}
 
       {/* Table */}
-      <div className="bg-white border-2 border-[var(--color-brand-border)] rounded-xl overflow-hidden shadow-sm">
+      <div className="bg-white border-2 border-(--color-brand-border) rounded-xl overflow-hidden shadow-sm">
         {loading ? (
           <div className="p-8 text-center text-xs font-bold text-neutral-400">Loading audio tellings...</div>
         ) : filteredItems.length === 0 ? (
@@ -346,7 +346,7 @@ export default function AdminTellingsPage() {
             </span>
             <button
               onClick={handleOpenCreate}
-              className="mt-2 text-[var(--color-brand-red)] hover:underline font-bold text-xs cursor-pointer"
+              className="mt-2 text-(--color-brand-red) hover:underline font-bold text-xs cursor-pointer"
             >
               + Create the first {activeCategory === "All" ? "telling" : activeCategory}
             </button>
@@ -357,7 +357,7 @@ export default function AdminTellingsPage() {
               <span>⟷</span>
               <span>Swipe horizontally to view all columns</span>
             </div>
-            <table className="w-full min-w-[650px] text-left text-xs border-collapse">
+            <table className="w-full min-w-162.5 text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-neutral-50 border-b-2 border-neutral-200 text-neutral-600 uppercase font-bold">
                   <th className="p-3.5">Cover</th>

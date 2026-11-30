@@ -120,7 +120,7 @@ export default function RichBodyEditor({
       } else if (trimmed.startsWith("## ")) {
         flushParagraph(index);
         elements.push(
-          <h2 key={`h2-${index}`} className="text-xl font-bold text-black mt-6 mb-2.5 font-sans tracking-tight text-[var(--color-brand-red)]">
+          <h2 key={`h2-${index}`} className="text-xl font-bold text-black mt-6 mb-2.5 font-sans tracking-tight text-(--color-brand-red)">
             {trimmed.replace(/^##\s+/, "")}
           </h2>
         );
@@ -134,7 +134,7 @@ export default function RichBodyEditor({
       } else if (trimmed.startsWith("> ")) {
         flushParagraph(index);
         elements.push(
-          <blockquote key={`quote-${index}`} className="border-l-4 border-[var(--color-brand-green)] pl-4 py-1.5 my-3 italic text-neutral-700 bg-neutral-50 rounded-r text-sm font-serif">
+          <blockquote key={`quote-${index}`} className="border-l-4 border-(--color-brand-green) pl-4 py-1.5 my-3 italic text-neutral-700 bg-neutral-50 rounded-r text-sm font-serif">
             {formatInline(trimmed.replace(/^>\s+/, ""))}
           </blockquote>
         );
@@ -184,7 +184,7 @@ export default function RichBodyEditor({
             onClick={() => setTab("preview")}
             className={`px-3 py-1 rounded text-xs font-bold transition-all cursor-pointer ${
               tab === "preview"
-                ? "bg-white text-[var(--color-brand-red)] shadow-xs"
+                ? "bg-white text-(--color-brand-red) shadow-xs"
                 : "text-neutral-500 hover:text-black"
             }`}
           >
@@ -194,7 +194,7 @@ export default function RichBodyEditor({
       </div>
 
       {tab === "write" ? (
-        <div className="border-2 border-neutral-300 rounded-lg overflow-hidden focus-within:border-[var(--color-brand-green)] transition-all bg-white">
+        <div className="border-2 border-neutral-300 rounded-lg overflow-hidden focus-within:border-(--color-brand-green) transition-all bg-white">
           {/* Formatting Bar */}
           <div className="bg-neutral-50 border-b border-neutral-200 p-2 flex flex-wrap items-center gap-1.5 text-xs">
             <button
@@ -285,7 +285,7 @@ export default function RichBodyEditor({
             value={value}
             onChange={(e) => onChange(e.target.value)}
             placeholder={placeholder}
-            className="w-full p-3 font-serif text-sm leading-relaxed text-black placeholder:text-neutral-400 outline-none resize-y min-h-[200px]"
+            className="w-full p-3 font-serif text-sm leading-relaxed text-black placeholder:text-neutral-400 outline-none resize-y min-h-50"
           />
 
           <div className="bg-neutral-50 border-t border-neutral-200 px-3 py-1.5 flex items-center justify-between text-[11px] text-neutral-500 font-sans">
@@ -298,9 +298,9 @@ export default function RichBodyEditor({
           </div>
         </div>
       ) : (
-        <div className="border-2 border-neutral-300 rounded-lg p-5 bg-white min-h-[260px] max-h-[450px] overflow-y-auto">
+        <div className="border-2 border-neutral-300 rounded-lg p-5 bg-white min-h-65 max-h-112.5 overflow-y-auto">
           <div className="max-w-2xl mx-auto">
-            <span className="text-[10px] uppercase font-bold tracking-widest text-[var(--color-brand-green)] block mb-3">
+            <span className="text-[10px] uppercase font-bold tracking-widest text-(--color-brand-green) block mb-3">
               Preview Mode
             </span>
             {renderPreview(value)}
@@ -311,7 +311,7 @@ export default function RichBodyEditor({
       {/* Embed Image Modal */}
       {isEmbedOpen && (
         <div className="fixed inset-0 bg-black/60 z-[80] flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div className="bg-white border-4 border-[var(--color-brand-border)] rounded-xl max-w-xl w-full p-5 sm:p-6 my-auto max-h-[90vh] overflow-y-auto shadow-2xl flex flex-col gap-4">
+          <div className="bg-white border-4 border-(--color-brand-border) rounded-xl max-w-xl w-full p-5 sm:p-6 my-auto max-h-[90vh] overflow-y-auto shadow-2xl flex flex-col gap-4">
             <div className="flex items-center justify-between border-b pb-3">
               <h3 className="text-base font-bold text-black flex items-center gap-2">
                 <span>🖼️</span>
@@ -368,7 +368,7 @@ export default function RichBodyEditor({
                 type="button"
                 disabled={uploadingImage}
                 onClick={() => imageInputRef.current?.click()}
-                className="px-4 py-2 bg-[var(--color-brand-red)] hover:bg-[#520e0e] text-white text-xs font-bold uppercase rounded-lg shadow-xs cursor-pointer disabled:opacity-50"
+                className="px-4 py-2 bg-(--color-brand-red) hover:bg-[#520e0e] text-white text-xs font-bold uppercase rounded-lg shadow-xs cursor-pointer disabled:opacity-50"
               >
                 {uploadingImage ? "Uploading..." : "Select Image File"}
               </button>
@@ -384,7 +384,7 @@ export default function RichBodyEditor({
                 value={embedUrl}
                 onChange={(e) => setEmbedUrl(e.target.value)}
                 placeholder="https://... or auto-filled from upload"
-                className="w-full px-3 py-2 border-2 border-neutral-300 rounded font-normal text-xs font-mono outline-none focus:border-[var(--color-brand-green)]"
+                className="w-full px-3 py-2 border-2 border-neutral-300 rounded font-normal text-xs font-mono outline-none focus:border-(--color-brand-green)"
               />
             </div>
 
@@ -398,7 +398,7 @@ export default function RichBodyEditor({
                 value={embedCaption}
                 onChange={(e) => setEmbedCaption(e.target.value)}
                 placeholder="e.g. Archival photograph of the old market"
-                className="w-full px-3 py-2 border-2 border-neutral-300 rounded font-normal text-xs outline-none focus:border-[var(--color-brand-green)]"
+                className="w-full px-3 py-2 border-2 border-neutral-300 rounded font-normal text-xs outline-none focus:border-(--color-brand-green)"
               />
             </div>
 
@@ -418,7 +418,7 @@ export default function RichBodyEditor({
                       onClick={() => setEmbedUrl(file.url)}
                       className={`border-2 rounded overflow-hidden aspect-video cursor-pointer p-0.5 ${
                         embedUrl === file.url
-                          ? "border-[var(--color-brand-red)] bg-red-50"
+                          ? "border-(--color-brand-red) bg-red-50"
                           : "border-neutral-200 hover:border-neutral-400"
                       }`}
                     >

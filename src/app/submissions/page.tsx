@@ -63,16 +63,16 @@ export default function SubmissionsPage() {
     };
 
     return (
-        <main className="w-full max-w-[1400px] mx-auto px-4 py-6 flex flex-col bg-white">
-            <section className="border-4 border-[var(--color-brand-border)] rounded-lg p-6 sm:p-10 bg-white flex flex-col">
+        <main className="w-full max-w-350 mx-auto px-4 py-6 flex flex-col bg-white">
+            <section className="border-4 border-(--color-brand-border) rounded-lg p-6 sm:p-10 bg-white flex flex-col">
                 <div className="max-w-4xl w-full mx-auto flex flex-col gap-6 text-justify hyphens-auto">
-                    <h1 className="text-[17px] sm:text-3xl md:text-5xl font-bold text-black text-left underline decoration-[var(--color-brand-red)] underline-offset-4 sm:underline-offset-8 whitespace-nowrap overflow-hidden text-ellipsis sm:whitespace-normal">
+                    <h1 className="text-[17px] sm:text-3xl md:text-5xl font-bold text-black text-left underline decoration-(--color-brand-red) underline-offset-4 sm:underline-offset-8 whitespace-nowrap overflow-hidden text-ellipsis sm:whitespace-normal">
                         Got a Thwara? A few things first!
                     </h1>
 
                     <ul className="flex flex-col gap-4 mt-4">
                         <li className="flex gap-4 items-start">
-                            <span className="text-[var(--color-brand-red)] text-2xl font-bold mt-1">▸</span>
+                            <span className="text-(--color-brand-red) text-2xl font-bold mt-1">▸</span>
                             <div>
                                 <span className="font-bold text-black text-base sm:text-lg md:text-xl mr-2">What’s welcome at Thwara?</span>
                                 <span className="text-black text-sm sm:text-base md:text-lg font-medium leading-relaxed">
@@ -82,7 +82,7 @@ export default function SubmissionsPage() {
                         </li>
 
                         <li className="flex gap-4 items-start">
-                            <span className="text-[var(--color-brand-red)] text-2xl font-bold mt-1">▸</span>
+                            <span className="text-(--color-brand-red) text-2xl font-bold mt-1">▸</span>
                             <div>
                                 <span className="font-bold text-black text-base sm:text-lg md:text-xl mr-2">Pick your language -</span>
                                 <span className="text-black text-sm sm:text-base md:text-lg font-medium leading-relaxed">
@@ -92,7 +92,7 @@ export default function SubmissionsPage() {
                         </li>
 
                         <li className="flex gap-4 items-start">
-                            <span className="text-[var(--color-brand-red)] text-2xl font-bold mt-1">▸</span>
+                            <span className="text-(--color-brand-red) text-2xl font-bold mt-1">▸</span>
                             <div>
                                 <span className="font-bold text-black text-base sm:text-lg md:text-xl mr-2">How long?</span>
                                 <span className="text-black text-sm sm:text-base md:text-lg font-medium leading-relaxed">
@@ -102,7 +102,7 @@ export default function SubmissionsPage() {
                         </li>
 
                         <li className="flex gap-4 items-start">
-                            <span className="text-[var(--color-brand-red)] text-2xl font-bold mt-1">▸</span>
+                            <span className="text-(--color-brand-red) text-2xl font-bold mt-1">▸</span>
                             <div>
                                 <span className="font-bold text-black text-base sm:text-lg md:text-xl mr-2">No copy-paste!</span>
                                 <span className="text-black text-sm sm:text-base md:text-lg font-medium leading-relaxed">
@@ -112,7 +112,7 @@ export default function SubmissionsPage() {
                         </li>
 
                         <li className="flex gap-4 items-start">
-                            <span className="text-[var(--color-brand-red)] text-2xl font-bold mt-1">▸</span>
+                            <span className="text-(--color-brand-red) text-2xl font-bold mt-1">▸</span>
                             <div>
                                 <span className="font-bold text-black text-base sm:text-lg md:text-xl mr-2">Keep it fresh.</span>
                                 <span className="text-black text-sm sm:text-base md:text-lg font-medium leading-relaxed">
@@ -122,7 +122,7 @@ export default function SubmissionsPage() {
                         </li>
 
                         <li className="flex gap-4 items-start">
-                            <span className="text-[var(--color-brand-red)] text-2xl font-bold mt-1">▸</span>
+                            <span className="text-(--color-brand-red) text-2xl font-bold mt-1">▸</span>
                             <div>
                                 <span className="font-bold text-black text-base sm:text-lg md:text-xl mr-2">Got a story that lives in memory?</span>
                                 <span className="text-black text-sm sm:text-base md:text-lg font-medium leading-relaxed">
@@ -132,7 +132,7 @@ export default function SubmissionsPage() {
                         </li>
 
                         <li className="flex gap-4 items-start">
-                            <span className="text-[var(--color-brand-red)] text-2xl font-bold mt-1">▸</span>
+                            <span className="text-(--color-brand-red) text-2xl font-bold mt-1">▸</span>
                             <div>
                                 <span className="font-bold text-black text-base sm:text-lg md:text-xl mr-2">Words and Visuals, we love that!</span>
                                 <span className="text-black text-sm sm:text-base md:text-lg font-medium leading-relaxed">
@@ -143,8 +143,8 @@ export default function SubmissionsPage() {
                     </ul>
 
                     {submitted ? (
-                        <div className="mt-8 p-8 border-2 border-[var(--color-brand-green)] bg-neutral-50 rounded-lg text-center flex flex-col items-center gap-4">
-                            <span className="text-4xl text-[var(--color-brand-green)]">✓</span>
+                        <div className="mt-8 p-8 border-2 border-(--color-brand-green) bg-neutral-50 rounded-lg text-center flex flex-col items-center gap-4">
+                            <span className="text-4xl text-(--color-brand-green)">✓</span>
                             <h2 className="text-2xl font-bold text-black">Thank you for your submission!</h2>
                             <p className="text-neutral-700 max-w-lg leading-relaxed">
                                 Your work has been received by the Thwara editorial desk. Our team will review your manuscript and get back to you shortly.
@@ -158,15 +158,15 @@ export default function SubmissionsPage() {
                                     setName("");
                                     setEmail("");
                                 }}
-                                className="mt-4 px-6 py-2 bg-black text-white font-bold rounded hover:bg-[var(--color-brand-red)] transition-colors text-sm uppercase"
+                                className="mt-4 px-6 py-2 bg-black text-white font-bold rounded hover:bg-(--color-brand-red) transition-colors text-sm uppercase"
                             >
                                 Submit Another Piece
                             </button>
                         </div>
                     ) : (
-                        <form className="mt-6 border-t-2 border-[var(--color-brand-border)] pt-8 flex flex-col gap-6" onSubmit={handleSubmit}>
+                        <form className="mt-6 border-t-2 border-(--color-brand-border) pt-8 flex flex-col gap-6" onSubmit={handleSubmit}>
                             {errorMessage && (
-                                <div className="p-4 bg-red-50 border-l-4 border-[var(--color-brand-red)] text-[var(--color-brand-red)] text-sm font-medium">
+                                <div className="p-4 bg-red-50 border-l-4 border-(--color-brand-red) text-(--color-brand-red) text-sm font-medium">
                                     {errorMessage}
                                 </div>
                             )}
@@ -179,7 +179,7 @@ export default function SubmissionsPage() {
                                         placeholder="Full Name"
                                         value={name}
                                         onChange={(e) => setName(e.target.value)}
-                                        className="w-full border-2 border-[var(--color-brand-border)] rounded px-4 py-3 text-black text-sm focus:outline-none focus:border-[var(--color-brand-red)]"
+                                        className="w-full border-2 border-(--color-brand-border) rounded px-4 py-3 text-black text-sm focus:outline-none focus:border-(--color-brand-red)"
                                     />
                                 </div>
                                 <div className="flex flex-col gap-2">
@@ -189,7 +189,7 @@ export default function SubmissionsPage() {
                                         placeholder="email@example.com"
                                         value={email}
                                         onChange={(e) => setEmail(e.target.value)}
-                                        className="w-full border-2 border-[var(--color-brand-border)] rounded px-4 py-3 text-black text-sm focus:outline-none focus:border-[var(--color-brand-red)]"
+                                        className="w-full border-2 border-(--color-brand-border) rounded px-4 py-3 text-black text-sm focus:outline-none focus:border-(--color-brand-red)"
                                     />
                                 </div>
                             </div>
@@ -201,15 +201,15 @@ export default function SubmissionsPage() {
                                     placeholder="Title or Working Heading"
                                     value={title}
                                     onChange={(e) => setTitle(e.target.value)}
-                                    className="w-full border-2 border-[var(--color-brand-border)] rounded px-4 py-3 text-black text-sm focus:outline-none focus:border-[var(--color-brand-red)]"
+                                    className="w-full border-2 border-(--color-brand-border) rounded px-4 py-3 text-black text-sm focus:outline-none focus:border-(--color-brand-red)"
                                 />
                             </div>
 
                             <div className="flex flex-col gap-2">
                                 <label className="text-black font-bold uppercase text-sm">Upload Document</label>
-                                <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-[var(--color-brand-border)] rounded cursor-pointer bg-neutral-50 hover:bg-neutral-100 transition-colors group">
+                                <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-(--color-brand-border) rounded cursor-pointer bg-neutral-50 hover:bg-neutral-100 transition-colors group">
                                     <div className="flex flex-col items-center justify-center pt-5 pb-6">
-                                        <span className="text-[var(--color-brand-red)] text-2xl font-bold mb-2 group-hover:-translate-y-1 transition-transform">↑</span>
+                                        <span className="text-(--color-brand-red) text-2xl font-bold mb-2 group-hover:-translate-y-1 transition-transform">↑</span>
                                         <p className="text-sm font-bold text-black mb-1">
                                             {file ? file.name : "Click to upload or drag and drop"}
                                         </p>
@@ -232,7 +232,7 @@ export default function SubmissionsPage() {
                                     <button
                                         type="button"
                                         onClick={() => setFile(null)}
-                                        className="text-xs text-[var(--color-brand-red)] hover:underline self-start font-medium"
+                                        className="text-xs text-(--color-brand-red) hover:underline self-start font-medium"
                                     >
                                         Remove chosen file
                                     </button>
@@ -243,7 +243,7 @@ export default function SubmissionsPage() {
                                 <div className="absolute left-0 top-1/2 -translate-y-1/2 w-full flex items-center justify-center pointer-events-none">
                                     <span className="bg-white px-2 text-xs font-bold text-black uppercase">OR</span>
                                 </div>
-                                <hr className="border-[var(--color-brand-border)]" />
+                                <hr className="border-(--color-brand-border)" />
                             </div>
 
                             <div className="flex flex-col gap-2">
@@ -253,7 +253,7 @@ export default function SubmissionsPage() {
                                     placeholder="https://drive.google.com/..."
                                     value={googleDriveLink}
                                     onChange={(e) => setGoogleDriveLink(e.target.value)}
-                                    className="w-full border-2 border-[var(--color-brand-border)] rounded px-4 py-3 text-black focus:outline-none focus:border-[var(--color-brand-red)] transition-colors"
+                                    className="w-full border-2 border-(--color-brand-border) rounded px-4 py-3 text-black focus:outline-none focus:border-(--color-brand-red) transition-colors"
                                 />
                                 <p className="text-xs text-gray-500 font-medium">Please ensure the link access is set to &ldquo;Anyone with the link can view&rdquo;.</p>
                             </div>
@@ -264,11 +264,11 @@ export default function SubmissionsPage() {
                                     id="privacy-submission"
                                     checked={agreed}
                                     onChange={(e) => setAgreed(e.target.checked)}
-                                    className="w-4 h-4 accent-black border-[var(--color-brand-border)] rounded cursor-pointer"
+                                    className="w-4 h-4 accent-black border-(--color-brand-border) rounded cursor-pointer"
                                     required
                                 />
                                 <label htmlFor="privacy-submission" className="text-sm text-black font-medium">
-                                    I have read and agree to the <a href="/privacy-policy.pdf" target="_blank" className="font-bold underline text-[var(--color-brand-red)]">Privacy Policy</a>
+                                    I have read and agree to the <a href="/privacy-policy.pdf" target="_blank" className="font-bold underline text-(--color-brand-red)">Privacy Policy</a>
                                 </label>
                             </div>
 
@@ -276,9 +276,9 @@ export default function SubmissionsPage() {
                                 <button
                                     type="submit"
                                     disabled={isSubmitting}
-                                    className={`bg-black text-white font-bold text-lg py-4 px-12 rounded transition-colors flex items-center gap-2 group ${isSubmitting ? "opacity-50 cursor-not-allowed" : "hover:bg-[var(--color-brand-red)]"}`}
+                                    className={`bg-black text-white font-bold text-lg py-4 px-12 rounded transition-colors flex items-center gap-2 group ${isSubmitting ? "opacity-50 cursor-not-allowed" : "hover:bg-(--color-brand-red)"}`}
                                 >
-                                    {isSubmitting ? "SUBMITTING..." : "SUBMIT NOW"} <span className="text-2xl text-[var(--color-brand-border)] font-bold group-hover:translate-x-2 transition-transform">→</span>
+                                    {isSubmitting ? "SUBMITTING..." : "SUBMIT NOW"} <span className="text-2xl text-(--color-brand-border) font-bold group-hover:translate-x-2 transition-transform">→</span>
                                 </button>
                             </div>
                         </form>

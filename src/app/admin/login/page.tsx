@@ -32,7 +32,7 @@ export default function AdminLoginPage() {
 
   return (
     <div className="min-h-screen bg-neutral-100 flex items-center justify-center p-4">
-      <div className="max-w-md w-full bg-white border-4 border-[var(--color-brand-border)] rounded-xl p-8 shadow-xl flex flex-col items-center">
+      <div className="max-w-md w-full bg-white border-4 border-(--color-brand-border) rounded-xl p-8 shadow-xl flex flex-col items-center">
         {/* Brand Header */}
         <div className="flex flex-col items-center gap-2 mb-8 text-center">
           <Image
@@ -65,14 +65,14 @@ export default function AdminLoginPage() {
               required
               autoFocus
               placeholder="••••••••••••"
-              className="w-full px-4 py-3 border-2 border-[var(--color-brand-border)] rounded-lg text-black focus:outline-none focus:ring-2 focus:ring-[var(--color-brand-green)] transition-all font-mono tracking-widest"
+              className="w-full px-4 py-3 border-2 border-(--color-brand-border) rounded-lg text-black focus:outline-none focus:ring-2 focus:ring-(--color-brand-green) transition-all font-mono tracking-widest"
             />
           </div>
 
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full py-3.5 bg-[var(--color-brand-red)] hover:bg-[#520e0e] text-white font-bold rounded-lg transition-all shadow-md active:scale-[0.99] disabled:opacity-50 text-sm uppercase tracking-wider mt-2 cursor-pointer"
+            className="w-full py-3.5 bg-(--color-brand-red) hover:bg-[#520e0e] text-white font-bold rounded-lg transition-all shadow-md active:scale-[0.99] disabled:opacity-50 text-sm uppercase tracking-wider mt-2 cursor-pointer"
           >
             {isSubmitting ? "Unlocking Dashboard..." : "Access Dashboard →"}
           </button>
@@ -81,7 +81,7 @@ export default function AdminLoginPage() {
         <div className="mt-8 pt-6 border-t border-neutral-200 w-full text-center">
           <Link
             href="/"
-            className="text-xs font-bold text-neutral-500 hover:text-[var(--color-brand-red)] transition-colors inline-flex items-center gap-1"
+            className="text-xs font-bold text-neutral-500 hover:text-(--color-brand-red) transition-colors inline-flex items-center gap-1"
           >
             ← Back to Public Website
           </Link>

@@ -163,6 +163,7 @@ export async function saveArticleAction(articleData: AdminRecord) {
     author_photo: authorPhoto,
     author_description: authorDescription,
     reference: articleData.reference || null,
+    spotify_url: articleData.spotify_url?.trim() || null,
     content: articleData.content || null,
   };
 
@@ -257,6 +258,7 @@ export async function saveFictionAction(fictionData: AdminRecord) {
     author_photo: authorPhoto,
     author_description: authorDescription,
     notes: fictionData.notes || null,
+    spotify_url: fictionData.spotify_url?.trim() || null,
     content: fictionData.content || null,
   };
 

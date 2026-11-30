@@ -61,7 +61,7 @@ export default function AdminShell({ children, hasServiceRoleKey }: AdminShellPr
       {/* ───────────────────────────────────────────────────────────── */}
       {/* MOBILE TOP HEADER (visible on screens < md)                    */}
       {/* ───────────────────────────────────────────────────────────── */}
-      <header className="md:hidden sticky top-0 z-30 bg-white border-b-2 border-[var(--color-brand-border)] px-4 py-3 flex items-center justify-between shadow-sm">
+      <header className="md:hidden sticky top-0 z-30 bg-white border-b-2 border-(--color-brand-border) px-4 py-3 flex items-center justify-between shadow-sm">
         <Link href="/admin" className="flex items-center gap-2.5">
           <Image
             src="/image.png"
@@ -73,11 +73,11 @@ export default function AdminShell({ children, hasServiceRoleKey }: AdminShellPr
           <div>
             <div className="flex items-center gap-1.5">
               <span className="font-bold text-sm tracking-tight text-black">THWARA</span>
-              <span className="text-[9px] uppercase font-bold tracking-wider bg-[var(--color-brand-red)] text-white px-1.5 py-0.2 rounded">
+              <span className="text-[9px] uppercase font-bold tracking-wider bg-(--color-brand-red) text-white px-1.5 py-0.2 rounded">
                 Admin
               </span>
             </div>
-            <span className="text-[11px] font-medium text-neutral-500 block truncate max-w-[150px]">
+            <span className="text-[11px] font-medium text-neutral-500 block truncate max-w-37.5">
               {currentNav.label}
             </span>
           </div>
@@ -168,8 +168,8 @@ export default function AdminShell({ children, hasServiceRoleKey }: AdminShellPr
                 onClick={() => setMobileMenuOpen(false)}
                 className={`flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-bold transition-colors ${
                   active
-                    ? "bg-[var(--color-brand-red)] text-white shadow-sm"
-                    : "text-neutral-700 hover:bg-neutral-100 hover:text-[var(--color-brand-red)]"
+                    ? "bg-(--color-brand-red) text-white shadow-sm"
+                    : "text-neutral-700 hover:bg-neutral-100 hover:text-(--color-brand-red)"
                 }`}
               >
                 <span className="text-lg">{item.icon}</span>
@@ -190,7 +190,7 @@ export default function AdminShell({ children, hasServiceRoleKey }: AdminShellPr
               href="/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs font-bold text-[var(--color-brand-green)] hover:underline"
+              className="text-xs font-bold text-(--color-brand-green) hover:underline"
             >
               Public Site ↗
             </a>
@@ -211,7 +211,7 @@ export default function AdminShell({ children, hasServiceRoleKey }: AdminShellPr
       {/* ───────────────────────────────────────────────────────────── */}
       {/* DESKTOP SIDEBAR (hidden on mobile, visible on md+)             */}
       {/* ───────────────────────────────────────────────────────────── */}
-      <aside className="hidden md:flex w-64 bg-white border-r-4 border-[var(--color-brand-border)] flex-col shrink-0 min-h-screen sticky top-0 h-screen">
+      <aside className="hidden md:flex w-64 bg-white border-r-4 border-(--color-brand-border) flex-col shrink-0 min-h-screen sticky top-0 h-screen">
         {/* Brand bar */}
         <div className="p-5 border-b-2 border-neutral-200 flex items-center justify-between">
           <Link href="/admin" className="flex items-center gap-3">
@@ -224,7 +224,7 @@ export default function AdminShell({ children, hasServiceRoleKey }: AdminShellPr
             />
             <div>
               <span className="font-bold text-base text-black tracking-tight block">THWARA</span>
-              <span className="text-[10px] uppercase font-bold tracking-widest text-[var(--color-brand-red)] block -mt-1">
+              <span className="text-[10px] uppercase font-bold tracking-widest text-(--color-brand-red) block -mt-1">
                 Admin Panel
               </span>
             </div>
@@ -250,8 +250,8 @@ export default function AdminShell({ children, hasServiceRoleKey }: AdminShellPr
                 href={item.href}
                 className={`flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-bold transition-all ${
                   active
-                    ? "bg-[var(--color-brand-red)] text-white shadow-sm"
-                    : "text-neutral-700 hover:bg-neutral-100 hover:text-[var(--color-brand-red)]"
+                    ? "bg-(--color-brand-red) text-white shadow-sm"
+                    : "text-neutral-700 hover:bg-neutral-100 hover:text-(--color-brand-red)"
                 }`}
               >
                 <span className="text-base">{item.icon}</span>
@@ -287,7 +287,7 @@ export default function AdminShell({ children, hasServiceRoleKey }: AdminShellPr
         {/* Desktop Top Header Bar */}
         <header className="hidden md:flex bg-white border-b-2 border-neutral-200 px-8 py-4 items-center justify-between shrink-0">
           <div className="flex items-center gap-2">
-            <span className="text-xs uppercase font-bold tracking-widest text-[var(--color-brand-green)]">
+            <span className="text-xs uppercase font-bold tracking-widest text-(--color-brand-green)">
               Editorial Studio
             </span>
             <span className="text-xs text-neutral-400">•</span>
@@ -332,7 +332,7 @@ export default function AdminShell({ children, hasServiceRoleKey }: AdminShellPr
         {/* Instructions Modal for SUPABASE_SERVICE_ROLE_KEY */}
         {showConfigHelper && (
           <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
-            <div className="bg-white border-4 border-[var(--color-brand-border)] rounded-xl max-w-xl w-full p-6 sm:p-8 shadow-2xl flex flex-col gap-4 max-h-[90vh] overflow-y-auto">
+            <div className="bg-white border-4 border-(--color-brand-border) rounded-xl max-w-xl w-full p-6 sm:p-8 shadow-2xl flex flex-col gap-4 max-h-[90vh] overflow-y-auto">
               <div className="flex items-center justify-between border-b-2 border-neutral-200 pb-3">
                 <h3 className="text-base font-bold text-black flex items-center gap-2">
                   <span>🔑</span>
@@ -357,7 +357,7 @@ export default function AdminShell({ children, hasServiceRoleKey }: AdminShellPr
                     href="https://supabase.com/dashboard/project/feorwlxolamiqvgwdalk/settings/api"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[var(--color-brand-red)] underline font-sans font-bold"
+                    className="text-(--color-brand-red) underline font-sans font-bold"
                   >
                     Open Supabase Dashboard API Settings ↗
                   </a>
@@ -387,7 +387,7 @@ export default function AdminShell({ children, hasServiceRoleKey }: AdminShellPr
               <div className="pt-2 border-t border-neutral-200 flex justify-end">
                 <button
                   onClick={() => setShowConfigHelper(false)}
-                  className="px-4 py-2 bg-[var(--color-brand-red)] hover:bg-[#520e0e] text-white font-bold rounded-lg text-xs cursor-pointer"
+                  className="px-4 py-2 bg-(--color-brand-red) hover:bg-[#520e0e] text-white font-bold rounded-lg text-xs cursor-pointer"
                 >
                   Got it, close
                 </button>

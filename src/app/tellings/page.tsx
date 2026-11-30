@@ -45,27 +45,27 @@ export default function TellingsPage() {
     const filteredItems = activeCategory === "All" ? items ?? [] : (items ?? []).filter(item => item.type === activeCategory);
 
     return (
-        <main className="w-full max-w-[1400px] mx-auto px-4 py-8 flex flex-col bg-white gap-8">
-            <section className="bg-neutral-50 text-[var(--color-brand-black)] border-b-[0.5px] border-[var(--color-brand-border)] p-4 sm:p-12 lg:p-24 flex flex-col md:flex-row justify-between w-full">
+        <main className="w-full max-w-350 mx-auto px-4 py-8 flex flex-col bg-white gap-8">
+            <section className="bg-neutral-50 text-(--color-brand-black) border-b-[0.5px] border-(--color-brand-border) p-4 sm:p-12 lg:p-24 flex flex-col md:flex-row justify-between w-full">
                 <div className="max-w-2xl w-full">
                     <h1 className="font-serif text-[4rem] sm:text-[6rem] lg:text-[8rem] font-medium leading-[0.8] tracking-tighter uppercase whitespace-nowrap overflow-hidden text-ellipsis w-full text-black">
                         Tellings
                     </h1>
-                    <p className="mt-8 text-sm md:text-base text-[var(--color-brand-gray)] max-w-md leading-relaxed selection:bg-[var(--color-brand-red)] selection:text-white">
+                    <p className="mt-8 text-sm md:text-base text-(--color-brand-gray) max-w-md leading-relaxed selection:bg-(--color-brand-red) selection:text-white">
                         Listen to our latest stories, in-depth podcasts, and intimate interviews directly from our creators.
                     </p>
                 </div>
             </section>
 
-            <section className="border-4 border-[var(--color-brand-border)] rounded-lg p-3 sm:p-6 bg-white flex flex-col gap-6">
+            <section className="border-4 border-(--color-brand-border) rounded-lg p-3 sm:p-6 bg-white flex flex-col gap-6">
 
                 {/* Tellings Categories */}
-                <div className="flex overflow-x-auto no-scrollbar md:flex-wrap gap-4 sm:gap-6 text-[10px] sm:text-sm font-bold uppercase tracking-widest text-[var(--color-brand-black)] mb-2 sm:mb-4 border-b-2 border-[var(--color-brand-border)] pb-2 sm:pb-4 w-full items-center md:items-start text-center md:text-left">
+                <div className="flex overflow-x-auto no-scrollbar md:flex-wrap gap-4 sm:gap-6 text-[10px] sm:text-sm font-bold uppercase tracking-widest text-(--color-brand-black) mb-2 sm:mb-4 border-b-2 border-(--color-brand-border) pb-2 sm:pb-4 w-full items-center md:items-start text-center md:text-left">
                     {CATEGORIES.map(cat => (
                         <span
                             key={cat}
                             onClick={() => setActiveCategory(cat)}
-                            className={`cursor-pointer whitespace-nowrap flex-shrink-0 transition-colors ${activeCategory === cat ? 'text-[var(--color-brand-red)] border-b-2 border-[var(--color-brand-red)] pb-1' : 'hover:text-[var(--color-brand-red)]'}`}
+                            className={`cursor-pointer whitespace-nowrap shrink-0 transition-colors ${activeCategory === cat ? 'text-(--color-brand-red) border-b-2 border-(--color-brand-red) pb-1' : 'hover:text-(--color-brand-red)'}`}
                         >
                             {cat}
                         </span>
@@ -74,23 +74,23 @@ export default function TellingsPage() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-2">
                     {filteredItems.map((item) => (
-                        <div key={item.id} className="flex flex-col gap-3 border-2 border-[var(--color-brand-border)] p-4 rounded bg-white hover:shadow-md transition-shadow">
+                        <div key={item.id} className="flex flex-col gap-3 border-2 border-(--color-brand-border) p-4 rounded bg-white hover:shadow-md transition-shadow">
                             {item.coverImage ? (
                                 <img
                                     src={item.coverImage}
                                     alt={item.title}
-                                    className="w-full aspect-video object-cover rounded border-2 border-[var(--color-brand-border)]"
+                                    className="w-full aspect-video object-cover rounded border-2 border-(--color-brand-border)"
                                     loading="lazy"
                                 />
                             ) : (
-                                <div className="w-full aspect-video bg-neutral-100 rounded border-2 border-[var(--color-brand-border)] flex items-center justify-center">
-                                    <span className="text-4xl text-[var(--color-brand-red)]">🎧</span>
+                                <div className="w-full aspect-video bg-neutral-100 rounded border-2 border-(--color-brand-border) flex items-center justify-center">
+                                    <span className="text-4xl text-(--color-brand-red)">🎧</span>
                                 </div>
                             )}
 
                             <div className="flex flex-col gap-2 text-left">
                                 <h3 className="text-xl font-bold text-black">{item.title}</h3>
-                                <span className="text-xs text-[var(--color-brand-red)] font-bold uppercase tracking-wider">{item.type}</span>
+                                <span className="text-xs text-(--color-brand-red) font-bold uppercase tracking-wider">{item.type}</span>
                                 
                                 {item.spotifyUrl && (
                                     <div className="mt-4 w-full">

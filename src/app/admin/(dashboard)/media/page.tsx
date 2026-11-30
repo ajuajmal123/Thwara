@@ -80,8 +80,8 @@ export default function AdminMediaPage() {
       )}
 
       {/* Upload Zone */}
-      <div className="bg-white border-4 border-dashed border-[var(--color-brand-border)] rounded-xl p-8 flex flex-col items-center justify-center text-center gap-4 shadow-sm">
-        <div className="w-16 h-16 rounded-full bg-emerald-50 border-2 border-[var(--color-brand-green)] flex items-center justify-center text-2xl text-[var(--color-brand-green)]">
+      <div className="bg-white border-4 border-dashed border-(--color-brand-border) rounded-xl p-8 flex flex-col items-center justify-center text-center gap-4 shadow-sm">
+        <div className="w-16 h-16 rounded-full bg-emerald-50 border-2 border-(--color-brand-green) flex items-center justify-center text-2xl text-(--color-brand-green)">
           📷
         </div>
 
@@ -92,7 +92,7 @@ export default function AdminMediaPage() {
           </p>
         </div>
 
-        <label className="px-6 py-3 bg-[var(--color-brand-red)] hover:bg-[#520e0e] text-white text-xs font-bold uppercase tracking-wider rounded-lg shadow-md cursor-pointer transition-all active:scale-[0.99]">
+        <label className="px-6 py-3 bg-(--color-brand-red) hover:bg-[#520e0e] text-white text-xs font-bold uppercase tracking-wider rounded-lg shadow-md cursor-pointer transition-all active:scale-[0.99]">
           {uploading ? "Uploading Image..." : "Select & Upload File"}
           <input
             type="file"
@@ -115,7 +115,7 @@ export default function AdminMediaPage() {
               />
               <button
                 onClick={() => copyToClipboard(uploadedUrl)}
-                className="px-3 py-2 bg-[var(--color-brand-green)] text-white text-xs font-bold rounded shrink-0 cursor-pointer"
+                className="px-3 py-2 bg-(--color-brand-green) text-white text-xs font-bold rounded shrink-0 cursor-pointer"
               >
                 {copiedUrl === uploadedUrl ? "Copied!" : "Copy"}
               </button>
@@ -142,7 +142,7 @@ export default function AdminMediaPage() {
             {files.map((file) => (
               <div
                 key={file.name}
-                className="bg-white border-2 border-neutral-200 hover:border-[var(--color-brand-border)] rounded-lg overflow-hidden flex flex-col justify-between group transition-all"
+                className="bg-white border-2 border-neutral-200 hover:border-(--color-brand-border) rounded-lg overflow-hidden flex flex-col justify-between group transition-all"
               >
                 <div className="h-32 bg-neutral-100 flex items-center justify-center overflow-hidden border-b">
                   <img

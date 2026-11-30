@@ -87,7 +87,7 @@ export default function AdminSubmissionsPage() {
               onClick={() => setActiveFilter(status)}
               className={`px-3.5 py-2 rounded-lg border-2 transition-all cursor-pointer ${
                 activeFilter === status
-                  ? "bg-[var(--color-brand-green)] border-[var(--color-brand-green)] text-white shadow-sm"
+                  ? "bg-(--color-brand-green) border-(--color-brand-green) text-white shadow-sm"
                   : "bg-white border-neutral-200 text-neutral-700 hover:border-neutral-400"
               }`}
             >
@@ -116,7 +116,7 @@ export default function AdminSubmissionsPage() {
           filtered.map((item) => (
             <div
               key={item.id}
-              className="bg-white border-2 border-neutral-200 hover:border-[var(--color-brand-border)] rounded-xl p-5 sm:p-6 transition-all shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6"
+              className="bg-white border-2 border-neutral-200 hover:border-(--color-brand-border) rounded-xl p-5 sm:p-6 transition-all shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6"
             >
               <div className="flex flex-col gap-2 max-w-2xl">
                 <div className="flex flex-wrap items-center gap-2">
@@ -139,7 +139,7 @@ export default function AdminSubmissionsPage() {
                   {item.email && (
                     <span className="flex items-center gap-1">
                       <span>✉ Email:</span>
-                      <a href={`mailto:${item.email}`} className="text-[var(--color-brand-red)] hover:underline">
+                      <a href={`mailto:${item.email}`} className="text-(--color-brand-red) hover:underline">
                         {item.email}
                       </a>
                     </span>

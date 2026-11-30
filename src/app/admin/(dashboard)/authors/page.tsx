@@ -82,7 +82,7 @@ export default function AdminAuthorsPage() {
 
         <button
           onClick={handleOpenCreate}
-          className="px-4 py-2.5 bg-[var(--color-brand-red)] text-white text-xs font-bold uppercase tracking-wider rounded-lg hover:bg-[#520e0e] transition-all shadow-sm cursor-pointer self-start sm:self-auto"
+          className="px-4 py-2.5 bg-(--color-brand-red) text-white text-xs font-bold uppercase tracking-wider rounded-lg hover:bg-[#520e0e] transition-all shadow-sm cursor-pointer self-start sm:self-auto"
         >
           + Add Author
         </button>
@@ -91,7 +91,7 @@ export default function AdminAuthorsPage() {
       {/* Modal */}
       {isModalOpen && editingAuthor && (
         <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-          <div className="bg-white border-4 border-[var(--color-brand-border)] rounded-xl max-w-lg w-full p-5 sm:p-6 my-auto max-h-[92vh] overflow-y-auto shadow-2xl flex flex-col gap-5">
+          <div className="bg-white border-4 border-(--color-brand-border) rounded-xl max-w-lg w-full p-5 sm:p-6 my-auto max-h-[92vh] overflow-y-auto shadow-2xl flex flex-col gap-5">
             <div className="flex items-center justify-between border-b pb-3">
               <h2 className="text-base font-bold text-black">
                 {editingAuthor.id ? "Edit Author Profile" : "Add New Author"}
@@ -110,7 +110,7 @@ export default function AdminAuthorsPage() {
                   required
                   defaultValue={editingAuthor.name ?? ""}
                   placeholder="e.g. Athira Bhanu"
-                  className="w-full px-3 py-2 border-2 border-neutral-300 rounded font-normal text-sm focus:border-[var(--color-brand-green)] outline-none"
+                  className="w-full px-3 py-2 border-2 border-neutral-300 rounded font-normal text-sm focus:border-(--color-brand-green) outline-none"
                 />
               </div>
 
@@ -130,7 +130,7 @@ export default function AdminAuthorsPage() {
                   rows={4}
                   defaultValue={editingAuthor.description ?? ""}
                   placeholder="Writer, essayist and researcher exploring..."
-                  className="w-full px-3 py-2 border-2 border-neutral-300 rounded font-normal text-sm focus:border-[var(--color-brand-green)] outline-none"
+                  className="w-full px-3 py-2 border-2 border-neutral-300 rounded font-normal text-sm focus:border-(--color-brand-green) outline-none"
                 />
               </div>
 
@@ -145,7 +145,7 @@ export default function AdminAuthorsPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-6 py-2 bg-[var(--color-brand-red)] hover:bg-[#520e0e] text-white rounded font-bold"
+                  className="px-6 py-2 bg-(--color-brand-red) hover:bg-[#520e0e] text-white rounded font-bold"
                 >
                   {submitting ? "Saving..." : "Save Profile"}
                 </button>
@@ -165,17 +165,17 @@ export default function AdminAuthorsPage() {
           authors.map((author) => (
             <div
               key={author.id}
-              className="bg-white border-2 border-[var(--color-brand-border)] rounded-xl p-5 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow"
+              className="bg-white border-2 border-(--color-brand-border) rounded-xl p-5 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow"
             >
               <div className="flex items-start gap-4">
                 {author.photo ? (
                   <img
                     src={author.photo}
                     alt=""
-                    className="w-16 h-16 rounded-full object-cover border-2 border-[var(--color-brand-border)] shrink-0"
+                    className="w-16 h-16 rounded-full object-cover border-2 border-(--color-brand-border) shrink-0"
                   />
                 ) : (
-                  <div className="w-16 h-16 rounded-full bg-neutral-100 border-2 border-[var(--color-brand-border)] shrink-0 flex items-center justify-center text-xl font-bold text-[var(--color-brand-red)]">
+                  <div className="w-16 h-16 rounded-full bg-neutral-100 border-2 border-(--color-brand-border) shrink-0 flex items-center justify-center text-xl font-bold text-(--color-brand-red)">
                     {(author.name || "?").charAt(0).toUpperCase()}
                   </div>
                 )}
