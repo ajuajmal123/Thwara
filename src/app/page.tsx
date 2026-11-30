@@ -16,7 +16,7 @@ interface HomeWebzine { id: number; title: string; date: string; slug: string; c
 // ─── Empty / Coming-soon card ─────────────────────────────────────────────────
 function ComingSoon({ label }: { label: string }) {
   return (
-    <div className="col-span-full flex flex-col items-center justify-center py-14 gap-3 border-2 border-dashed border-[var(--color-brand-border)] rounded-lg bg-neutral-50">
+    <div className="col-span-full flex flex-col items-center justify-center py-14 gap-3 border-2 border-dashed border-(--color-brand-border) rounded-lg bg-neutral-50">
       <span className="text-4xl">✦</span>
       <p className="text-black font-bold text-lg">{label}</p>
       <p className="text-neutral-500 text-sm">Content is being prepared — check back soon.</p>
@@ -29,7 +29,7 @@ function LoadingDots() {
   return (
     <div className="col-span-full flex items-center justify-center py-12 gap-2">
       {[0, 1, 2].map((i) => (
-        <span key={i} className="w-2 h-2 rounded-full bg-[var(--color-brand-red)] animate-bounce" style={{ animationDelay: `${i * 0.15}s` }} />
+        <span key={i} className="w-2 h-2 rounded-full bg-(--color-brand-red) animate-bounce" style={{ animationDelay: `${i * 0.15}s` }} />
       ))}
     </div>
   );
@@ -118,40 +118,41 @@ export default function Home() {
 
   if (showSplash) {
     return (
-      <div className="fixed inset-0 bg-white z-[100] flex items-center justify-center">
+      <div className="fixed inset-0 bg-white z-100 flex items-center justify-center">
         <Image
           src="/image.png"
           alt="THWARA Logo"
           width={160}
           height={135}
-          className="animate-pulse w-[160px] h-[135px] md:w-auto md:h-32 object-contain"
+          className="animate-pulse w-40 h-33.75 md:w-auto md:h-32 object-contain"
         />
       </div>
     );
   }
 
   return (
-    <div className="w-full max-w-[1400px] mx-auto px-2 sm:px-4 py-4 sm:py-6 flex flex-col gap-4 sm:gap-8">
+    <div className="w-full max-w-350 mx-auto px-2 sm:px-4 py-4 sm:py-6 flex flex-col gap-4 sm:gap-8">
 
       {/* Quote */}
-      <section className="border-4 border-[var(--color-brand-border)] p-4 sm:p-8 md:p-12 rounded-lg bg-white flex flex-col">
+      <section className="border-4 border-(--color-brand-border) p-4 sm:p-8 md:p-12 rounded-lg bg-white flex flex-col">
         <div className="flex flex-col gap-2 sm:gap-4 max-w-3xl mx-auto w-full">
-          {/* Both marks share the same box: 0.5em tall with the glyph ink sitting
-              ~0.1em from either edge, so the visible gap above and below the
-              text is identical. */}
-          <span aria-hidden="true" className="block h-[0.5em] overflow-visible text-[var(--color-brand-red)] text-4xl sm:text-6xl font-serif leading-none text-left">&ldquo;</span>
-          <h2 className="text-[15px] sm:text-base md:text-2xl lg:text-3xl font-bold text-black italic leading-normal sm:leading-relaxed text-justify px-1 sm:px-2 md:px-4">
-            We never read with our eyes alone. We read through the social, cultural, and historical lenses we carry.
+          {/* Opening mark sits in its own 0.4em row above "We". The closing mark
+              hangs below-right of "carry." from a zero-height wrapper, so it never
+              changes the line height; the 0.4em spacer row after the text gives it
+              the same room as the opening mark's row, keeping both gaps equal. */}
+          <span aria-hidden="true" className="block h-[0.4em] overflow-visible text-(--color-brand-red) text-4xl sm:text-6xl font-serif font-bold leading-none text-left">&ldquo;</span>
+          <h2 className="text-[15px] sm:text-base md:text-2xl lg:text-3xl font-bold text-black italic leading-normal sm:leading-relaxed text-left px-1 sm:px-2 md:px-4">
+            We never read with our eyes alone. We read through the social, cultural, and historical lenses we&nbsp;carry.<span aria-hidden="true" className="relative inline-block w-[0.6em] h-0 ml-1"><span className="absolute left-0 top-[0.45em] text-(--color-brand-red) text-4xl sm:text-6xl font-serif not-italic leading-none">&rdquo;</span></span>
           </h2>
-          <span aria-hidden="true" className="block h-[0.5em] overflow-visible text-[var(--color-brand-red)] text-4xl sm:text-6xl font-serif leading-none text-right">&rdquo;</span>
+          <span aria-hidden="true" className="block h-[0.4em] text-4xl sm:text-6xl leading-none" />
         </div>
       </section>
 
       {/* ── Articles ─────────────────────────────────────────────────────── */}
-      <section className="border-4 border-[var(--color-brand-border)] p-3 sm:p-6 rounded-lg bg-white flex flex-col gap-4">
-        <div className="flex items-center justify-between border-b-2 border-[var(--color-brand-border)] pb-3">
-          <h2 className="text-2xl font-bold uppercase text-black underline decoration-[var(--color-brand-green)] underline-offset-8">Articles</h2>
-          <Link href="/articles" className="text-[var(--color-brand-red)] font-bold text-sm flex items-center gap-1">View All <span>→</span></Link>
+      <section className="border-4 border-(--color-brand-border) p-3 sm:p-6 rounded-lg bg-white flex flex-col gap-4">
+        <div className="flex items-center justify-between border-b-2 border-(--color-brand-border) pb-3">
+          <h2 className="text-2xl font-bold uppercase text-black underline decoration-(--color-brand-green) underline-offset-8">Articles</h2>
+          <Link href="/articles" className="text-(--color-brand-red) font-bold text-sm flex items-center gap-1">View All <span>→</span></Link>
         </div>
         <div className="grid grid-cols-1 gap-4">
           {articles === null ? (
@@ -163,21 +164,21 @@ export default function Home() {
               <Link
                 key={item.id}
                 href={`/articles/${item.slug}`}
-                className="flex flex-col md:flex-row gap-4 border-2 border-[var(--color-brand-border)] rounded p-3 group hover:shadow-md transition-shadow bg-white overflow-hidden"
+                className="flex flex-col md:flex-row gap-4 border-2 border-(--color-brand-border) rounded p-3 group hover:shadow-md transition-shadow bg-white overflow-hidden"
               >
                 {item.coverImage ? (
-                  <img src={item.coverImage} alt={item.title} className="md:w-1/4 aspect-video object-cover rounded border-2 border-[var(--color-brand-border)] shrink-0" loading="lazy" />
+                  <img src={item.coverImage} alt={item.title} className="md:w-1/4 aspect-video object-cover rounded border-2 border-(--color-brand-border) shrink-0" loading="lazy" />
                 ) : (
-                  <div className="md:w-1/4 aspect-video bg-neutral-100 rounded border-2 border-[var(--color-brand-border)] shrink-0 flex items-center justify-center">
-                    <span className="text-3xl text-[var(--color-brand-red)]">✦</span>
+                  <div className="md:w-1/4 aspect-video bg-neutral-100 rounded border-2 border-(--color-brand-border) shrink-0 flex items-center justify-center">
+                    <span className="text-3xl text-(--color-brand-red)">✦</span>
                   </div>
                 )}
                 <div className="flex flex-col gap-2 justify-center text-left min-w-0 flex-1 overflow-hidden">
-                  <span className="text-[var(--color-brand-red)] font-bold text-xs uppercase">{item.category}</span>
-                  <h3 className="text-xl font-bold uppercase text-black group-hover:text-[var(--color-brand-red)] transition-colors leading-tight break-words [overflow-wrap:anywhere]">{item.title}</h3>
+                  <span className="text-(--color-brand-red) font-bold text-xs uppercase">{item.category}</span>
+                  <h3 className="text-xl font-bold uppercase text-black group-hover:text-(--color-brand-red) transition-colors leading-tight wrap-anywhere">{item.title}</h3>
                   <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-black text-xs">
-                    <span className="font-bold truncate max-w-[200px]">{item.author}</span>
-                    <span className="text-[var(--color-brand-red)] font-bold group-hover:underline">Read Article →</span>
+                    <span className="font-bold truncate max-w-50">{item.author}</span>
+                    <span className="text-(--color-brand-red) font-bold group-hover:underline">Read Article →</span>
                   </div>
                 </div>
               </Link>
@@ -187,10 +188,10 @@ export default function Home() {
       </section>
 
       {/* ── Webzine ───────────────────────────────────────────────────────── */}
-      <section className="border-4 border-[var(--color-brand-border)] rounded-lg p-4 sm:p-6 bg-white flex flex-col gap-4 sm:gap-6">
-        <div className="flex items-center justify-between border-b-2 border-[var(--color-brand-border)] pb-3">
-          <h2 className="text-2xl font-bold uppercase text-black underline decoration-[var(--color-brand-red)] underline-offset-8">Webzine</h2>
-          <Link href="/webzine" className="text-[var(--color-brand-red)] font-bold text-sm flex items-center gap-1">View All <span>→</span></Link>
+      <section className="border-4 border-(--color-brand-border) rounded-lg p-4 sm:p-6 bg-white flex flex-col gap-4 sm:gap-6">
+        <div className="flex items-center justify-between border-b-2 border-(--color-brand-border) pb-3">
+          <h2 className="text-2xl font-bold uppercase text-black underline decoration-(--color-brand-red) underline-offset-8">Webzine</h2>
+          <Link href="/webzine" className="text-(--color-brand-red) font-bold text-sm flex items-center gap-1">View All <span>→</span></Link>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {webzines === null ? (
@@ -199,18 +200,18 @@ export default function Home() {
             <ComingSoon label="Webzine Issues" />
           ) : (
             webzines.map((item) => (
-              <Link key={item.id} href={`/webzine/${item.slug}`} className="flex flex-col gap-3 border-2 border-[var(--color-brand-border)] p-3 rounded bg-white items-center text-center group hover:shadow-md transition-all hover:-translate-y-1 overflow-hidden">
+              <Link key={item.id} href={`/webzine/${item.slug}`} className="flex flex-col gap-3 border-2 border-(--color-brand-border) p-3 rounded bg-white items-center text-center group hover:shadow-md transition-all hover:-translate-y-1 overflow-hidden">
                 {item.coverImage ? (
-                  <img src={item.coverImage} alt={item.title} className="w-full aspect-[3/4] object-cover rounded border-2 border-[var(--color-brand-border)]" loading="lazy" />
+                  <img src={item.coverImage} alt={item.title} className="w-full aspect-3/4 object-cover rounded border-2 border-(--color-brand-border)" loading="lazy" />
                 ) : (
-                  <div className="w-full aspect-[3/4] bg-neutral-100 rounded border-2 border-[var(--color-brand-border)] flex items-center justify-center">
-                    <span className="text-5xl text-[var(--color-brand-red)]">✦</span>
+                  <div className="w-full aspect-3/4 bg-neutral-100 rounded border-2 border-(--color-brand-border) flex items-center justify-center">
+                    <span className="text-5xl text-(--color-brand-red)">✦</span>
                   </div>
                 )}
-                <span className="text-[var(--color-brand-red)] font-bold text-[10px] uppercase tracking-widest">{item.category}</span>
-                <h3 className="text-lg font-bold uppercase text-black group-hover:text-[var(--color-brand-red)] transition-colors line-clamp-1 break-words [overflow-wrap:anywhere]">{item.title}</h3>
+                <span className="text-(--color-brand-red) font-bold text-[10px] uppercase tracking-widest">{item.category}</span>
+                <h3 className="text-lg font-bold uppercase text-black group-hover:text-(--color-brand-red) transition-colors line-clamp-1 wrap-anywhere">{item.title}</h3>
                 <p className="text-xs text-neutral-500 font-medium">{item.date}</p>
-                <span className="border-2 border-[var(--color-brand-red)] text-black py-1 px-4 rounded text-sm font-bold group-hover:bg-[var(--color-brand-red)] group-hover:text-white transition-colors uppercase">READ NOW</span>
+                <span className="border-2 border-(--color-brand-red) text-black py-1 px-4 rounded text-sm font-bold group-hover:bg-(--color-brand-red) group-hover:text-white transition-colors uppercase">READ NOW</span>
               </Link>
             ))
           )}
@@ -218,10 +219,10 @@ export default function Home() {
       </section>
 
       {/* ── Fiction ───────────────────────────────────────────────────────── */}
-      <section className="border-4 border-[var(--color-brand-border)] p-3 sm:p-4 rounded-lg bg-white flex flex-col gap-3 sm:gap-4">
-        <div className="flex items-center justify-between border-b-2 border-[var(--color-brand-border)] pb-3">
-          <h2 className="text-2xl font-bold uppercase text-black underline decoration-[var(--color-brand-green)] underline-offset-8">Fiction</h2>
-          <Link href="/fiction" className="text-[var(--color-brand-red)] font-bold text-sm flex items-center gap-1">View All <span>→</span></Link>
+      <section className="border-4 border-(--color-brand-border) p-3 sm:p-4 rounded-lg bg-white flex flex-col gap-3 sm:gap-4">
+        <div className="flex items-center justify-between border-b-2 border-(--color-brand-border) pb-3">
+          <h2 className="text-2xl font-bold uppercase text-black underline decoration-(--color-brand-green) underline-offset-8">Fiction</h2>
+          <Link href="/fiction" className="text-(--color-brand-red) font-bold text-sm flex items-center gap-1">View All <span>→</span></Link>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {fictions === null ? (
@@ -230,14 +231,14 @@ export default function Home() {
             <ComingSoon label="Fiction & Stories" />
           ) : (
             fictions.map((item) => (
-              <Link key={item.id} href={`/fiction/${item.slug}`} className="flex border-2 border-[var(--color-brand-border)] p-3 rounded bg-white items-center gap-4 group hover:shadow-md transition-shadow overflow-hidden">
-                <div className="w-14 h-14 rounded-full bg-neutral-100 border-2 border-[var(--color-brand-border)] shrink-0 flex items-center justify-center">
-                  <span className="text-2xl text-[var(--color-brand-red)]">✦</span>
+              <Link key={item.id} href={`/fiction/${item.slug}`} className="flex border-2 border-(--color-brand-border) p-3 rounded bg-white items-center gap-4 group hover:shadow-md transition-shadow overflow-hidden">
+                <div className="w-14 h-14 rounded-full bg-neutral-100 border-2 border-(--color-brand-border) shrink-0 flex items-center justify-center">
+                  <span className="text-2xl text-(--color-brand-red)">✦</span>
                 </div>
                 <div className="flex flex-col gap-1 text-left min-w-0 flex-1 overflow-hidden">
-                  <h3 className="text-lg font-bold uppercase text-black group-hover:text-[var(--color-brand-red)] transition-colors leading-tight line-clamp-2 break-words [overflow-wrap:anywhere]">{item.title}</h3>
+                  <h3 className="text-lg font-bold uppercase text-black group-hover:text-(--color-brand-red) transition-colors leading-tight line-clamp-2 wrap-anywhere">{item.title}</h3>
                   <span className="text-xs text-black font-bold truncate">{item.type} · By {item.author}</span>
-                  <span className="text-[var(--color-brand-red)] font-bold text-xs mt-1 flex gap-1 items-center">Read <span className="text-sm">→</span></span>
+                  <span className="text-(--color-brand-red) font-bold text-xs mt-1 flex gap-1 items-center">Read <span className="text-sm">→</span></span>
                 </div>
               </Link>
             ))
@@ -246,10 +247,10 @@ export default function Home() {
       </section>
 
       {/* ── Folklore ──────────────────────────────────────────────────────── */}
-      <section className="border-4 border-[var(--color-brand-border)] p-3 sm:p-4 rounded-lg bg-white flex flex-col gap-3 sm:gap-4">
-        <div className="flex items-center justify-between border-b-2 border-[var(--color-brand-border)] pb-3">
-          <h2 className="text-2xl font-bold uppercase text-black underline decoration-[var(--color-brand-red)] underline-offset-8">Folklore</h2>
-          <Link href="/folklore" className="text-[var(--color-brand-red)] font-bold text-sm flex items-center gap-1">View All <span>→</span></Link>
+      <section className="border-4 border-(--color-brand-border) p-3 sm:p-4 rounded-lg bg-white flex flex-col gap-3 sm:gap-4">
+        <div className="flex items-center justify-between border-b-2 border-(--color-brand-border) pb-3">
+          <h2 className="text-2xl font-bold uppercase text-black underline decoration-(--color-brand-red) underline-offset-8">Folklore</h2>
+          <Link href="/folklore" className="text-(--color-brand-red) font-bold text-sm flex items-center gap-1">View All <span>→</span></Link>
         </div>
         <div className="flex flex-col gap-4">
           {folklores === null ? (
@@ -258,20 +259,20 @@ export default function Home() {
             <ComingSoon label="Folklore & Oral Studies" />
           ) : (
             folklores.map((item) => (
-              <Link key={item.id} href={`/folklore/${item.slug}`} className="flex flex-col md:flex-row gap-4 border-2 border-[var(--color-brand-border)] rounded p-3 group hover:shadow-md transition-shadow bg-white overflow-hidden">
+              <Link key={item.id} href={`/folklore/${item.slug}`} className="flex flex-col md:flex-row gap-4 border-2 border-(--color-brand-border) rounded p-3 group hover:shadow-md transition-shadow bg-white overflow-hidden">
                 {item.coverImage ? (
-                  <img src={item.coverImage} alt={item.title} className="md:w-1/4 aspect-video object-cover rounded border-2 border-[var(--color-brand-border)] shrink-0" loading="lazy" />
+                  <img src={item.coverImage} alt={item.title} className="md:w-1/4 aspect-video object-cover rounded border-2 border-(--color-brand-border) shrink-0" loading="lazy" />
                 ) : (
-                  <div className="md:w-1/4 aspect-video bg-neutral-100 rounded border-2 border-[var(--color-brand-border)] shrink-0 flex items-center justify-center">
-                    <span className="text-3xl text-[var(--color-brand-red)]">✦</span>
+                  <div className="md:w-1/4 aspect-video bg-neutral-100 rounded border-2 border-(--color-brand-border) shrink-0 flex items-center justify-center">
+                    <span className="text-3xl text-(--color-brand-red)">✦</span>
                   </div>
                 )}
                 <div className="flex flex-col gap-2 justify-center text-left w-full min-w-0 flex-1 overflow-hidden">
-                  <h3 className="text-xl font-bold uppercase text-black group-hover:text-[var(--color-brand-red)] transition-colors break-words [overflow-wrap:anywhere]">{item.title}</h3>
+                  <h3 className="text-xl font-bold uppercase text-black group-hover:text-(--color-brand-red) transition-colors wrap-anywhere">{item.title}</h3>
                   <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-black text-xs">
-                    <span className="font-bold truncate max-w-[200px]">{item.author}</span>
+                    <span className="font-bold truncate max-w-50">{item.author}</span>
                     <span>|</span>
-                    <span className="text-[var(--color-brand-red)] font-bold group-hover:underline">Explore →</span>
+                    <span className="text-(--color-brand-red) font-bold group-hover:underline">Explore →</span>
                   </div>
                 </div>
               </Link>
@@ -281,25 +282,25 @@ export default function Home() {
       </section>
 
       {/* ── Newsletter ────────────────────────────────────────────────────── */}
-      <section className="border-4 border-[var(--color-brand-border)] rounded-lg p-5 sm:p-8 bg-white flex flex-col items-center gap-4 sm:gap-6 justify-center">
-        <h2 className="text-3xl font-bold uppercase text-black underline decoration-[var(--color-brand-green)] underline-offset-8">Join Our Newsletter</h2>
+      <section className="border-4 border-(--color-brand-border) rounded-lg p-5 sm:p-8 bg-white flex flex-col items-center gap-4 sm:gap-6 justify-center">
+        <h2 className="text-3xl font-bold uppercase text-black underline decoration-(--color-brand-green) underline-offset-8">Join Our Newsletter</h2>
         <form className="w-full max-w-lg flex flex-col gap-4" onSubmit={(e) => e.preventDefault()}>
           <div className="flex flex-col gap-1">
             <label className="text-black font-bold uppercase text-xs">Email Address</label>
-            <input type="email" placeholder="hello@example.com" className="border-2 border-[var(--color-brand-border)] rounded px-3 py-2 text-black focus:outline-none focus:border-[var(--color-brand-red)] transition-colors" />
+            <input type="email" placeholder="hello@example.com" className="border-2 border-(--color-brand-border) rounded px-3 py-2 text-black focus:outline-none focus:border-(--color-brand-red) transition-colors" />
           </div>
           <div className="flex flex-col gap-1">
             <label className="text-black font-bold uppercase text-xs">WhatsApp Number</label>
-            <input type="tel" placeholder="+1234567890" className="border-2 border-[var(--color-brand-border)] rounded px-3 py-2 text-black focus:outline-none focus:border-[var(--color-brand-red)] transition-colors" />
+            <input type="tel" placeholder="+1234567890" className="border-2 border-(--color-brand-border) rounded px-3 py-2 text-black focus:outline-none focus:border-(--color-brand-red) transition-colors" />
           </div>
           <div className="flex items-center gap-2 mt-1">
-            <input type="checkbox" id="privacy-newsletter" className="w-4 h-4 accent-black border-[var(--color-brand-border)] rounded cursor-pointer" required />
+            <input type="checkbox" id="privacy-newsletter" className="w-4 h-4 accent-black border-(--color-brand-border) rounded cursor-pointer" required />
             <label htmlFor="privacy-newsletter" className="text-xs text-black font-medium">
-              I agree to the <Link href="/privacy-policy.pdf" target="_blank" className="font-bold underline text-[var(--color-brand-red)]">Privacy Policy</Link>
+              I agree to the <Link href="/privacy-policy.pdf" target="_blank" className="font-bold underline text-(--color-brand-red)">Privacy Policy</Link>
             </label>
           </div>
-          <button className="bg-black text-white font-bold text-sm py-3 rounded hover:bg-[var(--color-brand-red)] transition-colors mt-2 flex items-center justify-center gap-2">
-            SUBSCRIBE <span className="text-lg text-[var(--color-brand-border)] font-bold">→</span>
+          <button className="bg-black text-white font-bold text-sm py-3 rounded hover:bg-(--color-brand-red) transition-colors mt-2 flex items-center justify-center gap-2">
+            SUBSCRIBE <span className="text-lg text-(--color-brand-border) font-bold">→</span>
           </button>
         </form>
       </section>

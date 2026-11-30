@@ -65,7 +65,7 @@ export default function SubmissionsPage() {
     return (
         <main className="w-full max-w-[1400px] mx-auto px-4 py-6 flex flex-col bg-white">
             <section className="border-4 border-[var(--color-brand-border)] rounded-lg p-6 sm:p-10 bg-white flex flex-col">
-                <div className="max-w-4xl w-full mx-auto flex flex-col gap-6 text-justify">
+                <div className="max-w-4xl w-full mx-auto flex flex-col gap-6 text-justify hyphens-auto">
                     <h1 className="text-[17px] sm:text-3xl md:text-5xl font-bold text-black text-left underline decoration-[var(--color-brand-red)] underline-offset-4 sm:underline-offset-8 whitespace-nowrap overflow-hidden text-ellipsis sm:whitespace-normal">
                         Got a Thwara? A few things first!
                     </h1>

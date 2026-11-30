@@ -7,7 +7,7 @@ export default function AboutPage() {
 
             <section className="border-4 border-[var(--color-brand-border)] rounded-lg p-6 sm:p-10 bg-white flex flex-col">
 
-                <div className="max-w-4xl w-full mx-auto flex flex-col gap-6 text-justify">
+                <div className="max-w-4xl w-full mx-auto flex flex-col gap-6 text-justify hyphens-auto">
                     <h1 className="text-2xl sm:text-3xl md:text-5xl font-bold text-black mb-6 underline decoration-[var(--color-brand-red)] underline-offset-4 sm:underline-offset-8 text-left whitespace-nowrap overflow-hidden text-ellipsis sm:whitespace-normal">
                         About THWARA
                     </h1>

@@ -90,7 +90,7 @@ export default async function TeamMemberProfilePage({ params }: { params: Promis
 
                     {/* Full Narrative Biography */}
                     <div className="prose prose-neutral max-w-none">
-                        <p className="text-base sm:text-lg text-black font-normal leading-relaxed text-justify whitespace-pre-line">
+                        <p className="text-base sm:text-lg text-black font-normal leading-relaxed text-justify hyphens-auto whitespace-pre-line">
                             {member.fullBio}
                         </p>
                     </div>
