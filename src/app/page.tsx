@@ -137,14 +137,15 @@ export default function Home() {
       <section className="border-4 border-(--color-brand-border) p-4 sm:p-8 md:p-12 rounded-lg bg-white flex flex-col">
         <div className="flex flex-col gap-2 sm:gap-4 max-w-3xl mx-auto w-full">
           {/* Opening mark sits in its own 0.4em row above "We". The closing mark
-              hangs below-right of "carry." from a zero-height wrapper, so it never
-              changes the line height; the 0.4em spacer row after the text gives it
-              the same room as the opening mark's row, keeping both gaps equal. */}
-          <span aria-hidden="true" className="block h-[0.4em] overflow-visible text-(--color-brand-red) text-4xl sm:text-6xl font-serif font-bold leading-none text-left">&ldquo;</span>
-          <h2 className="text-[15px] sm:text-base md:text-2xl lg:text-3xl font-bold text-black italic leading-normal sm:leading-relaxed text-left px-1 sm:px-2 md:px-4">
-            We never read with our eyes alone. We read through the social, cultural, and historical lenses we&nbsp;carry.<span aria-hidden="true" className="relative inline-block w-[0.6em] h-0 ml-1"><span className="absolute left-0 top-[0.45em] text-(--color-brand-red) text-4xl sm:text-6xl font-serif not-italic leading-none">&rdquo;</span></span>
+              sits raised just after "carry." (top-right of the word) from a
+              zero-height wrapper, so it never changes the line height. -1em is
+              in the heading's font size; the 0.2em lift is in the mark's own size.
+              The 0.4em spacer row after the text mirrors the opening mark's row. */}
+          <span aria-hidden="true" className="block h-[0.4em] -mb-1.5 sm:-mb-3 overflow-visible text-(--color-brand-red) text-3xl md:text-6xl font-serif font-bold leading-none text-left">&ldquo;</span>
+          <h2 className="text-[15px] sm:text-base md:text-2xl lg:text-3xl font-bold text-black italic leading-relaxed text-left px-1 sm:px-2 md:px-4">
+            We never read with our eyes alone. We read through the social, cultural, and historical lenses <span className="whitespace-nowrap">we carry.<span aria-hidden="true" className="relative inline-block w-[0.6em] h-0"><span className="absolute left-0 top-[-1em]"><span className="block translate-y-[-0.2em] text-(--color-brand-red) text-3xl md:text-6xl font-serif not-italic leading-none">&rdquo;</span></span></span></span>
           </h2>
-          <span aria-hidden="true" className="block h-[0.4em] text-4xl sm:text-6xl leading-none" />
+          <span aria-hidden="true" className="block h-[0.4em] text-3xl md:text-6xl leading-none" />
         </div>
       </section>
 

@@ -62,8 +62,8 @@ export default function Footer() {
                             <Image
                                 src="/image.png"
                                 alt="THWARA Logo"
-                                width={120}
-                                height={40}
+                                width={84}
+                                height={64}
                                 className="h-8 w-auto object-contain"
                             />
                         </Link>

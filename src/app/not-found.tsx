@@ -9,8 +9,8 @@ export default function NotFound() {
                     <Image
                         src="/image.png"
                         alt="THWARA"
-                        width={100}
-                        height={30}
+                        width={64}
+                        height={49}
                         className="h-6 w-auto object-contain grayscale mix-blend-multiply"
                     />
                 </Link>

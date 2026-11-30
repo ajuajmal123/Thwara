@@ -66,8 +66,8 @@ export default function AdminShell({ children, hasServiceRoleKey }: AdminShellPr
           <Image
             src="/image.png"
             alt="Thwara"
-            width={32}
-            height={24}
+            width={64}
+            height={49}
             className="w-8 h-auto object-contain"
           />
           <div>
@@ -142,8 +142,8 @@ export default function AdminShell({ children, hasServiceRoleKey }: AdminShellPr
             <Image
               src="/image.png"
               alt="Thwara"
-              width={32}
-              height={24}
+              width={64}
+              height={49}
               className="w-8 h-auto object-contain"
             />
             <span className="font-bold text-sm text-black">Menu Navigation</span>
@@ -218,8 +218,8 @@ export default function AdminShell({ children, hasServiceRoleKey }: AdminShellPr
             <Image
               src="/image.png"
               alt="Thwara"
-              width={40}
-              height={30}
+              width={80}
+              height={61}
               className="w-10 h-auto object-contain"
             />
             <div>

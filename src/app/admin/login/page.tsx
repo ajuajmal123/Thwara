@@ -38,8 +38,8 @@ export default function AdminLoginPage() {
           <Image
             src="/image.png"
             alt="Thwara"
-            width={120}
-            height={90}
+            width={192}
+            height={147}
             className="w-24 h-auto object-contain mb-2"
           />
           <h1 className="text-2xl font-bold tracking-tight text-black">Thwara Editorial Dashboard</h1>
