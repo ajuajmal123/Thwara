@@ -39,6 +39,7 @@ export default function AdminShell({ children, hasServiceRoleKey }: AdminShellPr
     { label: "Overview", href: "/admin", icon: "📊", matchExact: true },
     { label: "Articles & Essays", href: "/admin/articles", icon: "📝" },
     { label: "Submissions Inbox", href: "/admin/submissions", icon: "📥" },
+    { label: "Newsletter Subscribers", href: "/admin/subscribers", icon: "📬" },
     { label: "Fiction & Folklore", href: "/admin/fiction", icon: "📖" },
     { label: "Tellings", href: "/admin/tellings", icon: "🎧" },
     { label: "Webzine Issues", href: "/admin/webzine", icon: "🗞️" },

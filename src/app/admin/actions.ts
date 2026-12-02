@@ -620,6 +620,45 @@ export async function updateSubmissionStatusAction(id: string, status: string) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
+// NEWSLETTER SUBSCRIBERS
+// ─────────────────────────────────────────────────────────────────────────────
+export type Subscriber = {
+  id: string;
+  email: string;
+  phone: string | null;
+  created_at: string | null;
+};
+
+export async function getAdminSubscribers(): Promise<{ data: Subscriber[]; error: string | null }> {
+  const isAuth = await isAdminAuthenticated();
+  if (!isAuth) return { data: [], error: "Unauthorized" };
+
+  const supabase = getClient();
+  if (!supabase) return { data: [], error: "Database not connected" };
+
+  const { data, error } = await supabase
+    .from("newsletter_subscribers")
+    .select("id, email, phone, created_at")
+    .order("created_at", { ascending: false });
+  if (error) return { data: [], error: formatDbError(error) };
+  return { data: data ?? [], error: null };
+}
+
+export async function deleteSubscriberAction(id: string) {
+  const isAuth = await isAdminAuthenticated();
+  if (!isAuth) throw new Error("Unauthorized");
+
+  const supabase = getClient();
+  if (!supabase) throw new Error("Database not connected");
+
+  const { error } = await supabase.from("newsletter_subscribers").delete().eq("id", id);
+  if (error) throw new Error(formatDbError(error));
+
+  revalidatePath("/admin/subscribers");
+  return { success: true };
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
 // MEDIA UPLOAD
 // ─────────────────────────────────────────────────────────────────────────────
 export async function uploadMediaAction(formData: FormData) {
