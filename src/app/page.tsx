@@ -6,6 +6,7 @@ import Image from "next/image";
 import { getArticles, getFictions, getFolklore, getWebzines } from "@/services/strapiServices";
 import { fieldsOf, coverOf } from "@/lib/content";
 import type { ContentRow } from "@/types/schema";
+import PhoneInput from "@/components/home/PhoneInput";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 interface HomeArticle { id: number; title: string; author: string; category: string; slug: string; coverImage: string; }
@@ -143,6 +144,73 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── Folklore ──────────────────────────────────────────────────────── */}
+      <section className="border-4 border-(--color-brand-border) p-3 sm:p-4 rounded-lg bg-white flex flex-col gap-3 sm:gap-4">
+        <div className="flex items-center justify-between border-b-2 border-(--color-brand-border) pb-3">
+          <h2 className="text-2xl font-bold uppercase text-black underline decoration-(--color-brand-red) underline-offset-8">Folklore</h2>
+          <Link href="/folklore" className="text-(--color-brand-red) font-bold text-sm flex items-center gap-1">View All <span>→</span></Link>
+        </div>
+        <div className="flex flex-col gap-4">
+          {folklores === null ? (
+            <LoadingDots />
+          ) : folklores.length === 0 ? (
+            <ComingSoon label="Folklore & Oral Studies" />
+          ) : (
+            folklores.map((item) => (
+              <Link key={item.id} href={`/folklore/${item.slug}`} className="flex flex-col md:flex-row gap-4 border-2 border-(--color-brand-border) rounded p-3 group hover:shadow-md transition-shadow bg-white overflow-hidden">
+                {item.coverImage ? (
+                  <img src={item.coverImage} alt={item.title} className="md:w-1/4 aspect-video object-cover rounded border-2 border-(--color-brand-border) shrink-0" loading="lazy" />
+                ) : (
+                  <div className="md:w-1/4 aspect-video bg-neutral-100 rounded border-2 border-(--color-brand-border) shrink-0 flex items-center justify-center">
+                    <span className="text-3xl text-(--color-brand-red)">✦</span>
+                  </div>
+                )}
+                <div className="flex flex-col gap-2 justify-center text-left w-full min-w-0 flex-1 overflow-hidden">
+                  <h3 className="text-xl font-bold uppercase text-black group-hover:text-(--color-brand-red) transition-colors wrap-anywhere">{item.title}</h3>
+                  <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-black text-xs">
+                    <span className="font-bold truncate max-w-50">{item.author}</span>
+                    <span>|</span>
+                    <span className="text-(--color-brand-red) font-bold group-hover:underline">Explore →</span>
+                  </div>
+                </div>
+              </Link>
+            ))
+          )}
+        </div>
+      </section>
+
+      {/* ── Fiction ───────────────────────────────────────────────────────── */}
+      <section className="border-4 border-(--color-brand-border) p-3 sm:p-4 rounded-lg bg-white flex flex-col gap-3 sm:gap-4">
+        <div className="flex items-center justify-between border-b-2 border-(--color-brand-border) pb-3">
+          <h2 className="text-2xl font-bold uppercase text-black underline decoration-(--color-brand-green) underline-offset-8">Fiction</h2>
+          <Link href="/fiction" className="text-(--color-brand-red) font-bold text-sm flex items-center gap-1">View All <span>→</span></Link>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {fictions === null ? (
+            <LoadingDots />
+          ) : fictions.length === 0 ? (
+            <ComingSoon label="Fiction & Stories" />
+          ) : (
+            fictions.map((item) => (
+              <Link key={item.id} href={`/fiction/${item.slug}`} className="flex border-2 border-(--color-brand-border) p-3 rounded bg-white items-center gap-4 group hover:shadow-md transition-shadow overflow-hidden">
+                {item.coverImage ? (
+                  <img src={item.coverImage} alt={item.title} className="w-16 h-24 rounded-lg object-cover border-2 border-(--color-brand-border) shrink-0" loading="lazy" />
+                ) : (
+                  <div className="w-16 h-24 rounded-lg bg-neutral-100 border-2 border-(--color-brand-border) shrink-0 flex items-center justify-center">
+                    <span className="text-2xl text-(--color-brand-red)">✦</span>
+                  </div>
+                )}
+                <div className="flex flex-col gap-1 text-left min-w-0 flex-1 overflow-hidden">
+                  <h3 className="text-lg font-bold uppercase text-black group-hover:text-(--color-brand-red) transition-colors leading-tight line-clamp-2 wrap-anywhere">{item.title}</h3>
+                  <span className="text-xs text-black font-bold truncate">{item.type} · By {item.author}</span>
+                  <span className="text-(--color-brand-red) font-bold text-xs mt-1 flex gap-1 items-center">Read <span className="text-sm">→</span></span>
+                </div>
+              </Link>
+            ))
+          )}
+        </div>
+      </section>
+
       {/* ── Articles ─────────────────────────────────────────────────────── */}
       <section className="border-4 border-(--color-brand-border) p-3 sm:p-6 rounded-lg bg-white flex flex-col gap-4">
         <div className="flex items-center justify-between border-b-2 border-(--color-brand-border) pb-3">
@@ -213,73 +281,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── Fiction ───────────────────────────────────────────────────────── */}
-      <section className="border-4 border-(--color-brand-border) p-3 sm:p-4 rounded-lg bg-white flex flex-col gap-3 sm:gap-4">
-        <div className="flex items-center justify-between border-b-2 border-(--color-brand-border) pb-3">
-          <h2 className="text-2xl font-bold uppercase text-black underline decoration-(--color-brand-green) underline-offset-8">Fiction</h2>
-          <Link href="/fiction" className="text-(--color-brand-red) font-bold text-sm flex items-center gap-1">View All <span>→</span></Link>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {fictions === null ? (
-            <LoadingDots />
-          ) : fictions.length === 0 ? (
-            <ComingSoon label="Fiction & Stories" />
-          ) : (
-            fictions.map((item) => (
-              <Link key={item.id} href={`/fiction/${item.slug}`} className="flex border-2 border-(--color-brand-border) p-3 rounded bg-white items-center gap-4 group hover:shadow-md transition-shadow overflow-hidden">
-                {item.coverImage ? (
-                  <img src={item.coverImage} alt={item.title} className="w-16 h-24 rounded-lg object-cover border-2 border-(--color-brand-border) shrink-0" loading="lazy" />
-                ) : (
-                  <div className="w-16 h-24 rounded-lg bg-neutral-100 border-2 border-(--color-brand-border) shrink-0 flex items-center justify-center">
-                    <span className="text-2xl text-(--color-brand-red)">✦</span>
-                  </div>
-                )}
-                <div className="flex flex-col gap-1 text-left min-w-0 flex-1 overflow-hidden">
-                  <h3 className="text-lg font-bold uppercase text-black group-hover:text-(--color-brand-red) transition-colors leading-tight line-clamp-2 wrap-anywhere">{item.title}</h3>
-                  <span className="text-xs text-black font-bold truncate">{item.type} · By {item.author}</span>
-                  <span className="text-(--color-brand-red) font-bold text-xs mt-1 flex gap-1 items-center">Read <span className="text-sm">→</span></span>
-                </div>
-              </Link>
-            ))
-          )}
-        </div>
-      </section>
-
-      {/* ── Folklore ──────────────────────────────────────────────────────── */}
-      <section className="border-4 border-(--color-brand-border) p-3 sm:p-4 rounded-lg bg-white flex flex-col gap-3 sm:gap-4">
-        <div className="flex items-center justify-between border-b-2 border-(--color-brand-border) pb-3">
-          <h2 className="text-2xl font-bold uppercase text-black underline decoration-(--color-brand-red) underline-offset-8">Folklore</h2>
-          <Link href="/folklore" className="text-(--color-brand-red) font-bold text-sm flex items-center gap-1">View All <span>→</span></Link>
-        </div>
-        <div className="flex flex-col gap-4">
-          {folklores === null ? (
-            <LoadingDots />
-          ) : folklores.length === 0 ? (
-            <ComingSoon label="Folklore & Oral Studies" />
-          ) : (
-            folklores.map((item) => (
-              <Link key={item.id} href={`/folklore/${item.slug}`} className="flex flex-col md:flex-row gap-4 border-2 border-(--color-brand-border) rounded p-3 group hover:shadow-md transition-shadow bg-white overflow-hidden">
-                {item.coverImage ? (
-                  <img src={item.coverImage} alt={item.title} className="md:w-1/4 aspect-video object-cover rounded border-2 border-(--color-brand-border) shrink-0" loading="lazy" />
-                ) : (
-                  <div className="md:w-1/4 aspect-video bg-neutral-100 rounded border-2 border-(--color-brand-border) shrink-0 flex items-center justify-center">
-                    <span className="text-3xl text-(--color-brand-red)">✦</span>
-                  </div>
-                )}
-                <div className="flex flex-col gap-2 justify-center text-left w-full min-w-0 flex-1 overflow-hidden">
-                  <h3 className="text-xl font-bold uppercase text-black group-hover:text-(--color-brand-red) transition-colors wrap-anywhere">{item.title}</h3>
-                  <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-black text-xs">
-                    <span className="font-bold truncate max-w-50">{item.author}</span>
-                    <span>|</span>
-                    <span className="text-(--color-brand-red) font-bold group-hover:underline">Explore →</span>
-                  </div>
-                </div>
-              </Link>
-            ))
-          )}
-        </div>
-      </section>
-
       {/* ── Newsletter ────────────────────────────────────────────────────── */}
       <section className="border-4 border-(--color-brand-border) rounded-lg p-5 sm:p-8 bg-white flex flex-col items-center gap-4 sm:gap-6 justify-center">
         <h2 className="text-3xl font-bold uppercase text-black underline decoration-(--color-brand-green) underline-offset-8">Join Our Newsletter</h2>
@@ -289,8 +290,8 @@ export default function Home() {
             <input type="email" placeholder="hello@example.com" className="border-2 border-(--color-brand-border) rounded px-3 py-2 text-black focus:outline-none focus:border-(--color-brand-red) transition-colors" />
           </div>
           <div className="flex flex-col gap-1">
-            <label className="text-black font-bold uppercase text-xs">WhatsApp Number</label>
-            <input type="tel" placeholder="+1234567890" className="border-2 border-(--color-brand-border) rounded px-3 py-2 text-black focus:outline-none focus:border-(--color-brand-red) transition-colors" />
+            <label htmlFor="newsletter-phone" className="text-black font-bold uppercase text-xs">WhatsApp Number</label>
+            <PhoneInput id="newsletter-phone" />
           </div>
           <div className="flex items-center gap-2 mt-1">
             <input type="checkbox" id="privacy-newsletter" className="w-4 h-4 accent-black border-(--color-brand-border) rounded cursor-pointer" required />
