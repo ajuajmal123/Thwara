@@ -36,9 +36,12 @@ body {
   width: 100%;
 }
 
-img, video, iframe {
-  max-width: 100%;
-  height: auto;
+/* In the base layer so Tailwind size utilities (h-12, etc.) can override it. */
+@layer base {
+  img, video, iframe {
+    max-width: 100%;
+    height: auto;
+  }
 }
 
 /* Text selections */

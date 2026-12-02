@@ -228,9 +228,9 @@ export default function Home() {
             fictions.map((item) => (
               <Link key={item.id} href={`/fiction/${item.slug}`} className="flex border-2 border-(--color-brand-border) p-3 rounded bg-white items-center gap-4 group hover:shadow-md transition-shadow overflow-hidden">
                 {item.coverImage ? (
-                  <img src={item.coverImage} alt={item.title} className="w-14 h-14 rounded-full object-cover border-2 border-(--color-brand-border) shrink-0" loading="lazy" />
+                  <img src={item.coverImage} alt={item.title} className="w-16 h-24 rounded-lg object-cover border-2 border-(--color-brand-border) shrink-0" loading="lazy" />
                 ) : (
-                  <div className="w-14 h-14 rounded-full bg-neutral-100 border-2 border-(--color-brand-border) shrink-0 flex items-center justify-center">
+                  <div className="w-16 h-24 rounded-lg bg-neutral-100 border-2 border-(--color-brand-border) shrink-0 flex items-center justify-center">
                     <span className="text-2xl text-(--color-brand-red)">✦</span>
                   </div>
                 )}
