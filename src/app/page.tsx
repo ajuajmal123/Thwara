@@ -6,7 +6,7 @@ import Image from "next/image";
 import { getArticles, getFictions, getFolklore, getWebzines } from "@/services/strapiServices";
 import { fieldsOf, coverOf } from "@/lib/content";
 import type { ContentRow } from "@/types/schema";
-import PhoneInput from "@/components/home/PhoneInput";
+import NewsletterForm from "@/components/home/NewsletterForm";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 interface HomeArticle { id: number; title: string; author: string; category: string; slug: string; coverImage: string; }
@@ -284,25 +284,7 @@ export default function Home() {
       {/* ── Newsletter ────────────────────────────────────────────────────── */}
       <section className="border-4 border-(--color-brand-border) rounded-lg p-5 sm:p-8 bg-white flex flex-col items-center gap-4 sm:gap-6 justify-center">
         <h2 className="text-3xl font-bold uppercase text-black underline decoration-(--color-brand-green) underline-offset-8">Join Our Newsletter</h2>
-        <form className="w-full max-w-lg flex flex-col gap-4" onSubmit={(e) => e.preventDefault()}>
-          <div className="flex flex-col gap-1">
-            <label className="text-black font-bold uppercase text-xs">Email Address</label>
-            <input type="email" placeholder="hello@example.com" className="border-2 border-(--color-brand-border) rounded px-3 py-2 text-black focus:outline-none focus:border-(--color-brand-red) transition-colors" />
-          </div>
-          <div className="flex flex-col gap-1">
-            <label htmlFor="newsletter-phone" className="text-black font-bold uppercase text-xs">WhatsApp Number</label>
-            <PhoneInput id="newsletter-phone" />
-          </div>
-          <div className="flex items-center gap-2 mt-1">
-            <input type="checkbox" id="privacy-newsletter" className="w-4 h-4 accent-black border-(--color-brand-border) rounded cursor-pointer" required />
-            <label htmlFor="privacy-newsletter" className="text-xs text-black font-medium">
-              I agree to the <Link href="/privacy-policy.pdf" target="_blank" className="font-bold underline text-(--color-brand-red)">Privacy Policy</Link>
-            </label>
-          </div>
-          <button className="bg-black text-white font-bold text-sm py-3 rounded hover:bg-(--color-brand-red) transition-colors mt-2 flex items-center justify-center gap-2">
-            SUBSCRIBE <span className="text-lg text-(--color-brand-border) font-bold">→</span>
-          </button>
-        </form>
+        <NewsletterForm />
       </section>
 
     </div>
