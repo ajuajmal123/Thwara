@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { getArticles, getFictions, getFolklore, getWebzines } from "@/services/strapiServices";
@@ -13,6 +13,11 @@ interface HomeArticle { id: number; title: string; author: string; category: str
 interface HomeFiction { id: number; title: string; author: string; type: string; slug: string; coverImage: string; }
 interface HomeFolklore { id: number; title: string; author: string; slug: string; coverImage: string; }
 interface HomeWebzine { id: number; title: string; date: string; slug: string; coverImage: string; category: string; }
+
+type SectionKey = "folklore" | "fiction" | "articles" | "webzine";
+
+/** Each home section shows only its latest posts, never more than this. */
+const POSTS_PER_SECTION = 3;
 
 // ─── Empty / Coming-soon card ─────────────────────────────────────────────────
 function ComingSoon({ label }: { label: string }) {
@@ -48,6 +53,9 @@ export default function Home() {
   const [folklores, setFolklores] = useState<HomeFolklore[] | null>(null);
   const [webzines, setWebzines] = useState<HomeWebzine[] | null>(null);
 
+  // Sections are shown by their newest post; this is the order until data loads
+  const [sectionOrder, setSectionOrder] = useState<SectionKey[]>(["folklore", "fiction", "articles", "webzine"]);
+
   // Splash timer — runs independently so Strict Mode's mount/unmount/mount
   // cycle in dev always ends with a live timer.
   useEffect(() => {
@@ -61,15 +69,29 @@ export default function Home() {
 
     // Fetch all sections in parallel — each fails gracefully
     Promise.allSettled([
-      getArticles(1, 3),
-      getFictions(1, 4),
-      getFolklore(1, 3),
+      getArticles(1, POSTS_PER_SECTION),
+      getFictions(1, POSTS_PER_SECTION),
+      getFolklore(1, POSTS_PER_SECTION),
       getWebzines(),
     ]).then(([artRes, ficRes, folRes, webRes]) => {
       const rowsOf = (res: PromiseSettledResult<{ data: ContentRow[] }>): ContentRow[] =>
         res.status === "fulfilled" ? res.value?.data ?? [] : [];
 
-      setArticles(rowsOf(artRes).slice(0, 3).map((e) => {
+      // Rows arrive newest first, so each section's first row is its latest post.
+      // The section with the most recent post goes first; empty sections go last.
+      const newestIn = (res: PromiseSettledResult<{ data: ContentRow[] }>) => {
+        const first = rowsOf(res)[0];
+        return first ? Date.parse(fieldsOf(first).created_at || "") || 0 : -1;
+      };
+      const bySection: { key: SectionKey; newest: number }[] = [
+        { key: "folklore", newest: newestIn(folRes) },
+        { key: "fiction", newest: newestIn(ficRes) },
+        { key: "articles", newest: newestIn(artRes) },
+        { key: "webzine", newest: newestIn(webRes) },
+      ];
+      setSectionOrder(bySection.sort((a, b) => b.newest - a.newest).map((s) => s.key));
+
+      setArticles(rowsOf(artRes).slice(0, POSTS_PER_SECTION).map((e) => {
         const a = fieldsOf(e);
         return {
           id: e.id,
@@ -81,7 +103,7 @@ export default function Home() {
         };
       }));
 
-      setFictions(rowsOf(ficRes).slice(0, 4).map((e) => {
+      setFictions(rowsOf(ficRes).slice(0, POSTS_PER_SECTION).map((e) => {
         const a = fieldsOf(e);
         return {
           id: e.id,
@@ -93,7 +115,7 @@ export default function Home() {
         };
       }));
 
-      setFolklores(rowsOf(folRes).slice(0, 3).map((e) => {
+      setFolklores(rowsOf(folRes).slice(0, POSTS_PER_SECTION).map((e) => {
         const a = fieldsOf(e);
         return {
           id: e.id,
@@ -104,7 +126,7 @@ export default function Home() {
         };
       }));
 
-      setWebzines(rowsOf(webRes).slice(0, 3).map((e) => {
+      setWebzines(rowsOf(webRes).slice(0, POSTS_PER_SECTION).map((e) => {
         const a = fieldsOf(e);
         return {
           id: e.id,
@@ -126,26 +148,16 @@ export default function Home() {
           alt="THWARA Logo"
           width={160}
           height={135}
+          loading="eager"
           className="animate-pulse w-40 h-33.75 md:w-auto md:h-32 object-contain"
         />
       </div>
     );
   }
 
-  return (
-    <div className="w-full max-w-350 mx-auto px-2 sm:px-4 py-4 sm:py-6 flex flex-col gap-4 sm:gap-8">
-
-      {/* Quote */}
-      <section className="border-4 border-(--color-brand-border) p-4 sm:p-8 md:p-12 rounded-lg bg-white flex flex-col">
-        <div className="flex flex-col gap-2 sm:gap-4 max-w-3xl mx-auto w-full">
-          <h2 className="text-[15px] sm:text-base md:text-2xl lg:text-3xl font-bold text-black italic leading-relaxed text-left px-1 sm:px-2 md:px-4">
-            We never read with our eyes alone. We read through the social, cultural, and historical lenses we carry.
-          </h2>
-        </div>
-      </section>
-
-      {/* ── Folklore ──────────────────────────────────────────────────────── */}
-      <section className="border-4 border-(--color-brand-border) p-3 sm:p-4 rounded-lg bg-white flex flex-col gap-3 sm:gap-4">
+  const sections: Record<SectionKey, ReactNode> = {
+    folklore: (
+      <section key="folklore" className="border-4 border-(--color-brand-border) p-3 sm:p-4 rounded-lg bg-white flex flex-col gap-3 sm:gap-4">
         <div className="flex items-center justify-between border-b-2 border-(--color-brand-border) pb-3">
           <h2 className="text-2xl font-bold uppercase text-black underline decoration-(--color-brand-red) underline-offset-8">Folklore</h2>
           <Link href="/folklore" className="text-(--color-brand-red) font-bold text-sm flex items-center gap-1">View All <span>→</span></Link>
@@ -178,9 +190,9 @@ export default function Home() {
           )}
         </div>
       </section>
-
-      {/* ── Fiction ───────────────────────────────────────────────────────── */}
-      <section className="border-4 border-(--color-brand-border) p-3 sm:p-4 rounded-lg bg-white flex flex-col gap-3 sm:gap-4">
+    ),
+    fiction: (
+      <section key="fiction" className="border-4 border-(--color-brand-border) p-3 sm:p-4 rounded-lg bg-white flex flex-col gap-3 sm:gap-4">
         <div className="flex items-center justify-between border-b-2 border-(--color-brand-border) pb-3">
           <h2 className="text-2xl font-bold uppercase text-black underline decoration-(--color-brand-green) underline-offset-8">Fiction</h2>
           <Link href="/fiction" className="text-(--color-brand-red) font-bold text-sm flex items-center gap-1">View All <span>→</span></Link>
@@ -210,9 +222,9 @@ export default function Home() {
           )}
         </div>
       </section>
-
-      {/* ── Articles ─────────────────────────────────────────────────────── */}
-      <section className="border-4 border-(--color-brand-border) p-3 sm:p-6 rounded-lg bg-white flex flex-col gap-4">
+    ),
+    articles: (
+      <section key="articles" className="border-4 border-(--color-brand-border) p-3 sm:p-6 rounded-lg bg-white flex flex-col gap-4">
         <div className="flex items-center justify-between border-b-2 border-(--color-brand-border) pb-3">
           <h2 className="text-2xl font-bold uppercase text-black underline decoration-(--color-brand-green) underline-offset-8">Articles</h2>
           <Link href="/articles" className="text-(--color-brand-red) font-bold text-sm flex items-center gap-1">View All <span>→</span></Link>
@@ -249,9 +261,9 @@ export default function Home() {
           )}
         </div>
       </section>
-
-      {/* ── Webzine ───────────────────────────────────────────────────────── */}
-      <section className="border-4 border-(--color-brand-border) rounded-lg p-4 sm:p-6 bg-white flex flex-col gap-4 sm:gap-6">
+    ),
+    webzine: (
+      <section key="webzine" className="border-4 border-(--color-brand-border) rounded-lg p-4 sm:p-6 bg-white flex flex-col gap-4 sm:gap-6">
         <div className="flex items-center justify-between border-b-2 border-(--color-brand-border) pb-3">
           <h2 className="text-2xl font-bold uppercase text-black underline decoration-(--color-brand-red) underline-offset-8">Webzine</h2>
           <Link href="/webzine" className="text-(--color-brand-red) font-bold text-sm flex items-center gap-1">View All <span>→</span></Link>
@@ -280,6 +292,23 @@ export default function Home() {
           )}
         </div>
       </section>
+    ),
+  };
+
+  return (
+    <div className="w-full max-w-350 mx-auto px-2 sm:px-4 py-4 sm:py-6 flex flex-col gap-4 sm:gap-8">
+
+      {/* Quote */}
+      <section className="border-4 border-(--color-brand-border) p-4 sm:p-8 md:p-12 rounded-lg bg-white flex flex-col">
+        <div className="flex flex-col gap-2 sm:gap-4 max-w-3xl mx-auto w-full">
+          <h2 className="text-[15px] sm:text-base md:text-2xl lg:text-3xl font-bold text-black italic leading-relaxed text-left px-1 sm:px-2 md:px-4">
+            We never read with our eyes alone. We read through the social, cultural, and historical lenses we carry.
+          </h2>
+        </div>
+      </section>
+
+      {/* Category sections, most recently updated first */}
+      {sectionOrder.map((key) => sections[key])}
 
       {/* ── Newsletter ────────────────────────────────────────────────────── */}
       <section className="border-4 border-(--color-brand-border) rounded-lg p-5 sm:p-8 bg-white flex flex-col items-center gap-4 sm:gap-6 justify-center">
